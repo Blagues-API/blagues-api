@@ -3,11 +3,11 @@ import {
   ApplicationCommandType,
   ButtonStyle,
   ComponentType,
-  Message,
-  MessageContextMenuCommandInteraction,
-  MessageCreateOptions,
-  TextChannel,
-  User
+  type Message,
+  type MessageContextMenuCommandInteraction,
+  type MessageCreateOptions,
+  type TextChannel,
+  type User,
 } from 'discord.js';
 import { Colors, commandsChannelId, correctionsChannelId, suggestionsChannelId } from '../constants';
 import Command from '../lib/command';
@@ -17,11 +17,11 @@ import {
   interactionProblem,
   isEmbedable,
   messageInfo,
-  waitForInteraction
+  waitForInteraction,
 } from '../utils';
 import { ProposalType } from '@prisma/client';
-import { CategoriesRefs, Category } from '../../typings';
-import CorrectionCommand, { JokeCorrectionPayload } from './correction';
+import { CategoriesRefs, type Category } from '../../typings';
+import CorrectionCommand, { type JokeCorrectionPayload } from './correction';
 import clone from 'lodash/clone';
 
 export default class CorrectCommand extends Command {
@@ -29,22 +29,22 @@ export default class CorrectCommand extends Command {
     super({
       name: 'Correct',
       nameLocalizations: {
-        fr: 'Corriger'
+        fr: 'Corriger',
       },
       type: ApplicationCommandType.Message,
-      channels: [suggestionsChannelId, correctionsChannelId]
+      channels: [suggestionsChannelId, correctionsChannelId],
     });
   }
 
   async run(interaction: MessageContextMenuCommandInteraction<'cached'>) {
-    const channel = (interaction.channel as TextChannel)!;
+    const channel = interaction.channel as TextChannel;
     const sourceMessage = await interaction.channel?.messages.fetch(interaction.targetId);
     if (!sourceMessage) return;
 
     const commandsChannel: TextChannel = interaction.client.channels.cache.get(commandsChannelId) as TextChannel;
     if (!isEmbedable(commandsChannel)) {
       return interaction.reply(
-        interactionProblem(`Je n'ai pas la permission d'envoyer la correction dans le salon ${commandsChannel}.`)
+        interactionProblem(`Je n'ai pas la permission d'envoyer la correction dans le salon ${commandsChannel.toString()}.`),
       );
     }
 
@@ -54,46 +54,46 @@ export default class CorrectCommand extends Command {
         interactionProblem(
           `Vous ne pouvez pas approuver une ${
             isSuggestionChannel ? 'suggestion' : 'correction'
-          } qui n'est pas gérée par ${interaction.client.user}.`
-        )
+          } qui n'est pas gérée par ${interaction.client.user.toString()}.`,
+        ),
       );
     }
     const proposal = await prisma.proposal.findUnique({
       where: {
-        message_id: interaction.targetId
+        message_id: interaction.targetId,
       },
       include: {
         corrections: {
           take: 1,
           orderBy: {
-            created_at: 'desc'
+            created_at: 'desc',
           },
           where: {
             merged: false,
-            refused: false
-          }
+            refused: false,
+          },
         },
         suggestion: {
           include: {
             corrections: {
               take: 1,
               orderBy: {
-                created_at: 'desc'
+                created_at: 'desc',
               },
               where: {
                 merged: false,
-                refused: false
-              }
-            }
-          }
-        }
-      }
+                refused: false,
+              },
+            },
+          },
+        },
+      },
     });
     if (!proposal) {
       return interaction.reply(
         interactionProblem(
-          `Impossible d'identifier une blague ou correction liée à ce message de blague, assurez vous que ce message a bien été envoyé par le bot ${interaction.client.user}.`
-        )
+          `Impossible d'identifier une blague ou correction liée à ce message de blague, assurez vous que ce message a bien été envoyé par le bot ${interaction.client.user.toString()}.`,
+        ),
       );
     }
 
@@ -109,8 +109,8 @@ export default class CorrectCommand extends Command {
         proposal_id: origin.id,
         type: origin.joke_type as Category,
         joke: origin.joke_question!,
-        answer: origin.joke_answer!
-      }
+        answer: origin.joke_answer!,
+      },
     };
 
     const data = await this.requestChanges(interaction, commandsChannel, interaction.user, clone(joke));
@@ -124,7 +124,7 @@ export default class CorrectCommand extends Command {
     channel: TextChannel,
     user: User,
     joke: JokeCorrectionPayload,
-    oldMessage: Message<true> | null = null
+    oldMessage: Message<true> | null = null,
   ): Promise<{ newJoke: JokeCorrectionPayload; question: Message<true> } | null> {
     const messageData: Omit<MessageCreateOptions, 'flags'> = {
       content: user.toString(),
@@ -132,8 +132,8 @@ export default class CorrectCommand extends Command {
         {
           title: `Quels${oldMessage ? ' autres' : ''} changements voulez-vous faire ?`,
           description: buildJokeDisplay(CategoriesRefs[joke.type], joke.joke, joke.answer),
-          color: Colors.PRIMARY
-        }
+          color: Colors.PRIMARY,
+        },
       ],
       components: [
         {
@@ -143,46 +143,46 @@ export default class CorrectCommand extends Command {
               label: 'Type',
               customId: 'type',
               type: ComponentType.Button,
-              style: ButtonStyle.Primary
+              style: ButtonStyle.Primary,
             },
             {
               label: 'Question',
               customId: 'question',
               type: ComponentType.Button,
-              style: ButtonStyle.Primary
+              style: ButtonStyle.Primary,
             },
             {
               label: 'Réponse',
               customId: 'answer',
               type: ComponentType.Button,
-              style: ButtonStyle.Primary
+              style: ButtonStyle.Primary,
             },
             {
               label: 'Valider',
               customId: 'confirm',
               type: ComponentType.Button,
-              style: ButtonStyle.Success
+              style: ButtonStyle.Success,
             },
             {
               label: 'Annuler',
               customId: 'cancel',
               type: ComponentType.Button,
-              style: ButtonStyle.Secondary
-            }
-          ]
-        }
-      ]
+              style: ButtonStyle.Secondary,
+            },
+          ],
+        },
+      ],
     };
     const question = await (oldMessage ? oldMessage.edit(messageData) : channel.send(messageData));
 
     if (!oldMessage)
-      interaction.reply(interactionInfo(`La [correction](${question.url}) a débuté dans le salon ${channel}.`));
+      await interaction.reply(interactionInfo(`La [correction](${question.url}) a débuté dans le salon ${channel.toString()}.`));
 
     const buttonInteraction = await waitForInteraction({
       componentType: ComponentType.Button,
       message: question,
       user,
-      idle: 120_000
+      idle: 120_000,
     });
 
     if (!buttonInteraction) {
@@ -210,12 +210,14 @@ export default class CorrectCommand extends Command {
 
         return this.requestChanges(interaction, channel, user, response, question);
       }
-      case 'confirm':
+      case 'confirm': {
         await buttonInteraction.deferUpdate();
         return { question, newJoke: joke };
-      default:
+      }
+      default: {
         await question.edit(messageInfo('Correction annulée.'));
         return null;
+      }
     }
   }
 }

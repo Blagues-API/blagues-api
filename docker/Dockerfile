@@ -1,33 +1,36 @@
-FROM node:20.3 as base
+FROM node:22.21 as base
 WORKDIR /app
 
-COPY --chown=node:node package.json yarn.lock ./
+ENV PNPM_HOME="/pnpm"
+ENV PATH="$PNPM_HOME:$PATH"
+
+RUN corepack enable
+
+COPY --chown=node:node package.json pnpm-lock.yaml ./
 COPY --chown=node:node tsconfig.json ./
 
-RUN sed -i 's/"postinstall": "husky install"/"postinstall": ""/' ./package.json
+RUN sed -i 's/"prepare": "husky install"/"prepare": ""/' ./package.json
 
 FROM base as builder
 
-RUN yarn install
+RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
 
 COPY --chown=node:node ./src ./src
 COPY --chown=node:node ./prisma ./prisma
 COPY --chown=node:node .env .
 
-COPY --chown=node:node ./blagues.json ./
+COPY --chown=node:node ./data ./data
 
 RUN npx prisma generate
 RUN npx tsc
+RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm prune --prod
 
 FROM base as production
 
-RUN yarn install --frozen-lockfile
-
-COPY --chown=node:node ./blagues.json .
+COPY --chown=node:node ./data ./data
 COPY --chown=node:node --from=builder /app/dist ./dist
 COPY --chown=node:node --from=builder /app/prisma ./prisma
-COPY --chown=node:node --from=builder /app/node_modules/@prisma/client/ ./node_modules/@prisma/client/
-COPY --chown=node:node --from=builder /app/node_modules/.prisma/client/ ./node_modules/.prisma/client/
+COPY --chown=node:node --from=builder /app/node_modules ./node_modules
 
 ENV NODE_ENV=production
 

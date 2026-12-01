@@ -1,5 +1,5 @@
 import Command from '../lib/command';
-import { ApplicationCommandType, UserContextMenuCommandInteraction } from 'discord.js';
+import { ApplicationCommandType, type UserContextMenuCommandInteraction } from 'discord.js';
 import { Stats } from '../modules/stats';
 import { interactionProblem } from '../utils';
 
@@ -8,15 +8,15 @@ export default class UserStatsCommand extends Command {
     super({
       name: 'Statistics',
       nameLocalizations: {
-        fr: 'Statistiques'
+        fr: 'Statistiques',
       },
-      type: ApplicationCommandType.User
+      type: ApplicationCommandType.User,
     });
   }
 
   async run(interaction: UserContextMenuCommandInteraction<'cached'>) {
     if (!interaction.targetMember) {
-      return interaction.reply(interactionProblem("L'utilisateur n'est pas dans ce serveur."));
+      return interaction.reply(interactionProblem('L\'utilisateur n\'est pas dans ce serveur.'));
     }
     return Stats.userStats(interaction, interaction.targetMember, true);
   }

@@ -1,17 +1,15 @@
-import { ApplicationCommandData, ButtonInteraction, channelMention, Client, CommandInteraction } from 'discord.js';
-import Command from './command';
+import { type ApplicationCommandData, type ButtonInteraction, channelMention, type Client, type CommandInteraction } from 'discord.js';
+import type Command from './command';
 
 import { commandsChannelId, correctionsChannelId, guildId, suggestionsChannelId } from '../constants';
 import { interactionInfo } from '../utils';
 
 import requireAll from 'require-all';
-import path from 'path';
+import path from 'node:path';
 
-type CommandFile = { default: ConstructableCommand };
+interface CommandFile { default: ConstructableCommand }
 
-interface ConstructableCommand {
-  new (): Command;
-}
+type ConstructableCommand = new () => Command;
 
 export default class Dispatcher {
   public commands: Command[] = [];
@@ -36,24 +34,26 @@ export default class Dispatcher {
 
     if (command.channels && !command.channels.includes(interaction.channelId)) {
       switch (command.channels) {
-        case [commandsChannelId]:
+        case [commandsChannelId]: {
           {
             await interaction.reply(
-              interactionInfo(`Préférez utiliser cette commande dans le salon ${channelMention(commandsChannelId)}.`)
+              interactionInfo(`Préférez utiliser cette commande dans le salon ${channelMention(commandsChannelId)}.`),
             );
           }
           break;
-        case [suggestionsChannelId, correctionsChannelId]:
+        }
+        case [suggestionsChannelId, correctionsChannelId]: {
           {
             await interaction.reply(
               interactionInfo(
                 `Vous ne pouvez pas approuver une suggestion ou une correction en dehors des salons ${channelMention(
-                  suggestionsChannelId
-                )} et ${channelMention(correctionsChannelId)}.`
-              )
+                  suggestionsChannelId,
+                )} et ${channelMention(correctionsChannelId)}.`,
+              ),
             );
           }
           break;
+        }
       }
     }
 
@@ -84,7 +84,7 @@ export default class Dispatcher {
 
   loadCommands() {
     const directoryFiles = requireAll({
-      dirname: path.join(__dirname, '../commands')
+      dirname: path.join(__dirname, '../commands'),
     });
     const commandsFiles = Object.values<CommandFile>(directoryFiles);
     this.commands = commandsFiles.map(({ default: commandFile }) => {

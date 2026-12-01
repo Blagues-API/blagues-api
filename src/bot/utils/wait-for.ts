@@ -1,25 +1,25 @@
 import {
-  ButtonInteraction,
-  ComponentType,
-  Message,
-  MessageComponentType,
-  StringSelectMenuInteraction,
-  User
+  type ButtonInteraction,
+  type ComponentType,
+  type Message,
+  type MessageComponentType,
+  type StringSelectMenuInteraction,
+  type User,
 } from 'discord.js';
 import { interactionInfo } from './embeds';
 
-type WaitForInteractionOptions<T extends MessageComponentType> = {
+interface WaitForInteractionOptions<T extends MessageComponentType> {
   componentType: T;
   message: Message<true>;
   user: User;
   idle?: number;
-};
+}
 
 type WaitForInteraction<T> = T extends WaitForInteractionOptions<ComponentType.Button>
   ? ButtonInteraction<'cached'>
   : T extends WaitForInteractionOptions<ComponentType.StringSelect>
-  ? StringSelectMenuInteraction<'cached'>
-  : never;
+    ? StringSelectMenuInteraction<'cached'>
+    : never;
 
 export async function waitForInteraction<T extends WaitForInteractionOptions<MessageComponentType>>(options: T) {
   return new Promise<WaitForInteraction<T> | null>((resolve, reject) => {
@@ -27,17 +27,18 @@ export async function waitForInteraction<T extends WaitForInteractionOptions<Mes
     message
       .createMessageComponentCollector({
         componentType,
-        idle
+        idle,
       })
       .on('collect', async (interaction: WaitForInteraction<T>) => {
         if (interaction.user.id !== user.id) {
-          await interaction.reply(interactionInfo("Vous n'êtes pas autorisé à interagir avec ce message."));
+          await interaction.reply(interactionInfo('Vous n\'êtes pas autorisé à interagir avec ce message.'));
           return;
         }
         resolve(interaction);
       })
       .once('end', (_interactions, reason) => {
         if (reason === 'idle') return resolve(null);
+        // eslint-disable-next-line @typescript-eslint/prefer-promise-reject-errors
         reject(reason);
       });
   });

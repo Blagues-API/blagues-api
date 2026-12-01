@@ -1,25 +1,15 @@
 {
-  "editor.formatOnSave": true,
-  "[javascript]": {
-    "editor.formatOnSave": false
-  },
-  "editor.formatOnSaveMode": "file",
+  "editor.formatOnSave": false,
   "editor.codeActionsOnSave": {
-    "source.fixAll": true
+    "source.fixAll": "explicit"
   },
   "[json]": {
     "editor.codeActionsOnSave": {
-      "source.fixAll": false,
-      "source.fixAll.eslint": true
+      "source.fixAll": "never",
+      "source.fixAll.eslint": "explicit"
     }
   },
-  "vetur.validation.template": false,
   "editor.tabSize": 2,
-  "prettier.tabWidth": 2,
   "files.eol": "\n",
-  "editor.detectIndentation": false,
-  "conventionalCommits.emojiFormat": "emoji",
-  "jest.enableInlineErrorMessages": true,
-  "deepscan.enable": true,
-  "conventionalCommits.scopes": ["bot", "api", "nuxt", "ts"]
+  "editor.detectIndentation": false
 }

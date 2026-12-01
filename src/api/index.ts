@@ -1,5 +1,5 @@
 import 'dotenv/config';
-import fastify, { FastifyInstance } from 'fastify';
+import fastify, { type FastifyInstance } from 'fastify';
 import formBody from '@fastify/formbody';
 import cors from '@fastify/cors';
 
@@ -27,7 +27,7 @@ export default class App {
 
     await this.fastify.listen({
       host: '0.0.0.0',
-      port: 4000
+      port: 4000,
     });
 
     console.log(`🚀 Blagues API lancé: http://localhost:4000`);

@@ -1,8 +1,7 @@
 import dayjs from 'dayjs';
-import { Snowflake } from 'discord-api-types/v9';
+import { type Snowflake } from 'discord-api-types/v9';
 import jwt from 'jsonwebtoken';
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function random<Type = any>(items: Type[]): Type {
   return items[Math.floor(Math.random() * items.length)];
 }
@@ -13,9 +12,9 @@ export const generateAPIToken = (userId: Snowflake, key: string, limit: number):
       user_id: userId,
       limit,
       key,
-      created_at: dayjs().format()
+      created_at: dayjs().format(),
     },
-    process.env.JWT_TOKEN!
+    process.env.JWT_TOKEN!,
   );
 
 export const generateKey = () => {

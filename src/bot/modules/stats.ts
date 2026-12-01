@@ -1,11 +1,11 @@
 import { stripIndents } from 'common-tags';
-import { APIEmbed, CommandInteraction, formatEmoji, GuildMember, quote, bold, userMention } from 'discord.js';
+import { type APIEmbed, type CommandInteraction, formatEmoji, type GuildMember, quote, bold, userMention } from 'discord.js';
 import { approveEmoji, Colors, disapproveEmoji, godfatherRoleId } from '../constants';
 import { isGodfather, paginate } from '../utils';
 import prisma from '../../prisma';
 import chunk from 'lodash/chunk';
 import partition from 'lodash/partition';
-import { Approval, Disapproval, Proposal, ProposalType, Vote, VoteType } from '@prisma/client';
+import { type Approval, type Disapproval, type Proposal, ProposalType, type Vote, VoteType } from '@prisma/client';
 
 interface MemberProposal extends Proposal {
   votes: Vote[];
@@ -17,34 +17,34 @@ interface MemberProposal extends Proposal {
 
 const reaction = {
   up: formatEmoji('1000313060860383365'),
-  down: formatEmoji('1000721148444672072')
+  down: formatEmoji('1000721148444672072'),
 };
 
 type GodfathersDecisions = (Approval | Disapproval)[][];
 
-export class Stats {
-  static async userStats(interaction: CommandInteraction<'cached'>, member: GuildMember, ephemeral: boolean) {
+export const Stats = {
+  async userStats(interaction: CommandInteraction<'cached'>, member: GuildMember, ephemeral: boolean) {
     const [proposals, votes] = await Promise.all([
       prisma.proposal.findMany({
         where: {
           user_id: member.id,
-          stale: false
-        }
+          stale: false,
+        },
       }),
       prisma.vote.findMany({
         where: {
-          user_id: member.id
+          user_id: member.id,
         },
         include: {
-          proposal: true
-        }
-      })
+          proposal: true,
+        },
+      }),
     ]);
 
     const [suggestions, corrections] = partition(proposals, (proposal) => proposal.type === ProposalType.SUGGESTION);
     const [suggest_votes, corrections_votes] = partition(
       votes,
-      (vote) => vote.proposal.type === ProposalType.SUGGESTION
+      (vote) => vote.proposal.type === ProposalType.SUGGESTION,
     );
 
     const fields = [
@@ -55,10 +55,10 @@ export class Stats {
           En attente: **${suggestions.filter((s) => !s.refused && !s.merged).length}**
           Acceptées: **${suggestions.filter((s) => s.merged).length}**
           Votes: **${reaction.up} ${suggest_votes.filter((v) => v.type === VoteType.UP).length} ${reaction.down} ${
-          suggest_votes.filter((v) => v.type === VoteType.DOWN).length
-        }**
+            suggest_votes.filter((v) => v.type === VoteType.DOWN).length
+          }**
         `,
-        inline: true
+        inline: true,
       },
       {
         name: 'Corrections :',
@@ -67,28 +67,28 @@ export class Stats {
           En attente: **${corrections.filter((s) => !s.refused && !s.merged).length}**
           Acceptées: **${corrections.filter((s) => s.merged).length}**
           Votes: **${reaction.up} ${corrections_votes.filter((v) => v.type === VoteType.UP).length} ${reaction.down} ${
-          suggest_votes.filter((v) => v.type === VoteType.DOWN).length
-        }**
+            suggest_votes.filter((v) => v.type === VoteType.DOWN).length
+          }**
         `,
-        inline: true
-      }
+        inline: true,
+      },
     ];
 
     if (member.roles.cache.has(godfatherRoleId)) {
       const [approvals, disapprovals] = await Promise.all([
         prisma.approval.findMany({
           where: { user_id: member.id },
-          include: { proposal: { select: { type: true } } }
+          include: { proposal: { select: { type: true } } },
         }),
         prisma.disapproval.findMany({
           where: { user_id: member.id },
-          include: { proposal: { select: { type: true } } }
-        })
+          include: { proposal: { select: { type: true } } },
+        }),
       ]);
 
       const [suggestions, corrections] = partition(
         [...approvals, ...disapprovals],
-        (approval) => approval.proposal.type === ProposalType.SUGGESTION
+        (approval) => approval.proposal.type === ProposalType.SUGGESTION,
       );
 
       const totalDecisions = approvals.length + disapprovals.length;
@@ -104,14 +104,14 @@ export class Stats {
           ${
             totalDecisions > 0
               ? `Ratio: **${
-                  approvalsRatio >= disapprovalsRatio
-                    ? `${approveEmoji} ${approvalsRatio.toFixed(0)}%`
-                    : `${disapproveEmoji} ${disapprovalsRatio.toFixed(0)}%`
-                }**`
+                approvalsRatio >= disapprovalsRatio
+                  ? `${approveEmoji} ${approvalsRatio.toFixed(0)}%`
+                  : `${disapproveEmoji} ${disapprovalsRatio.toFixed(0)}%`
+              }**`
               : ``
           }
         `,
-        inline: false
+        inline: false,
       });
     }
 
@@ -120,35 +120,35 @@ export class Stats {
         {
           author: {
             icon_url: member.displayAvatarURL({ size: 32 }),
-            name: `Statistiques de ${member.displayName}`
+            name: `Statistiques de ${member.displayName}`,
           },
           fields,
           color: Colors.PRIMARY,
           footer: {
             text: 'Blagues API',
-            icon_url: interaction.guild.iconURL({ size: 32 }) ?? undefined
-          }
-        }
+            icon_url: interaction.guild.iconURL({ size: 32 }) ?? undefined,
+          },
+        },
       ],
-      ephemeral: ephemeral
+      ephemeral: ephemeral,
     });
-  }
+  },
 
-  static async globalStats(interaction: CommandInteraction<'cached'>) {
+  async globalStats(interaction: CommandInteraction<'cached'>) {
     const proposals = await prisma.proposal.findMany({
       include: {
         _count: {
           select: {
             approvals: true,
-            disapprovals: true
-          }
+            disapprovals: true,
+          },
         },
-        votes: true
-      }
+        votes: true,
+      },
     });
 
     const membersProposals = proposals.filter(
-      (proposal) => proposal.user_id && interaction.guild.members.cache.has(proposal.user_id)
+      (proposal) => proposal.user_id && interaction.guild.members.cache.has(proposal.user_id),
     );
     const membersVotes = proposals.reduce<Vote[]>((votes, proposal) => (votes.push(...proposal.votes), votes), []);
     const godfathersDecisions = await Promise.all([prisma.approval.findMany(), prisma.disapproval.findMany()]);
@@ -176,22 +176,22 @@ export class Stats {
 
     const embed: APIEmbed = {
       title: 'Statistiques',
-      description: pages[0] || quote("Il n'y a aucune statistiques."),
+      description: pages[0] || quote('Il n\'y a aucune statistiques.'),
       color: Colors.PRIMARY,
       footer: {
         text: pages.length > 1 ? `Page 1/${pages.length} • Blagues-API` : 'Blagues-API',
-        icon_url: interaction.guild.iconURL({ size: 32 }) ?? undefined
-      }
+        icon_url: interaction.guild.iconURL({ size: 32 }) ?? undefined,
+      },
     };
 
     return paginate(interaction, embed, pages);
-  }
+  },
 
-  static calculatePoints(
+  calculatePoints(
     member: GuildMember,
     proposals: MemberProposal[],
     votes: Vote[],
-    decisions: GodfathersDecisions
+    decisions: GodfathersDecisions,
   ) {
     let userPoints = 0;
 
@@ -221,5 +221,5 @@ export class Stats {
     userPoints += votes.length * 2;
 
     return userPoints;
-  }
-}
+  },
+};

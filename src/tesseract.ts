@@ -13,9 +13,8 @@ export default class Tesseract {
   async init(): Promise<void> {
     try {
       await Promise.all([
-        // eslint-disable-next-line prettier/prettier
         this.api.start(),
-        this.bot.start()
+        this.bot.start(),
       ]);
     } catch (error) {
       console.error(error);

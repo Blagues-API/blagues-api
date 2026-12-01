@@ -1,18 +1,18 @@
 import { ProposalType } from '@prisma/client';
-import { Snowflake } from 'discord-api-types/v9';
+import { type Snowflake } from 'discord-api-types/v9';
 import {
   blockQuote,
-  ButtonInteraction,
+  type ButtonInteraction,
   ButtonStyle,
-  Client,
+  type Client,
   Collection,
   ComponentType,
   hyperlink,
   messageLink,
-  TextChannel,
-  userMention
+  type TextChannel,
+  userMention,
 } from 'discord.js';
-import schedule from 'node-schedule';
+import { scheduleJob } from 'node-schedule';
 import prisma from '../../prisma';
 import {
   Colors,
@@ -23,12 +23,12 @@ import {
   neededCorrectionsApprovals,
   neededSuggestionsApprovals,
   summaryChannelId,
-  suggestionsChannelId
+  suggestionsChannelId,
 } from '../constants';
 import { getGodfatherEmoji } from './godfathers';
-import { SummaryProposal } from '../../typings';
+import { type SummaryProposal } from '../../typings';
 import dayjs from 'dayjs';
-import { setTimeout as sleep } from 'timers/promises';
+import { setTimeout as sleep } from 'node:timers/promises';
 
 export class Summary {
   private pending = false;
@@ -38,9 +38,11 @@ export class Summary {
     if (process.env.BOT_SUMMARY === 'false') return;
 
     // At 21:00
-    schedule.scheduleJob('0 21 * * *', () => this.reload(true));
+    scheduleJob('0 21 * * *', () => {
+      void this.reload(true);
+    });
 
-    this.reload();
+    void this.reload();
   }
 
   async askReload() {
@@ -69,43 +71,43 @@ export class Summary {
       where: {
         merged: false,
         refused: false,
-        stale: false
+        stale: false,
       },
       orderBy: {
-        created_at: 'asc'
+        created_at: 'asc',
       },
       include: {
         corrections: {
           take: 1,
           orderBy: {
-            created_at: 'desc'
+            created_at: 'desc',
           },
           where: {
             merged: false,
             refused: false,
-            stale: false
-          }
+            stale: false,
+          },
         },
         suggestion: {
           include: {
             corrections: {
               take: 1,
               orderBy: {
-                created_at: 'desc'
+                created_at: 'desc',
               },
               where: {
                 merged: false,
                 refused: false,
-                stale: false
-              }
+                stale: false,
+              },
             },
             approvals: true,
-            disapprovals: true
-          }
+            disapprovals: true,
+          },
         },
         approvals: true,
-        disapprovals: true
-      }
+        disapprovals: true,
+      },
     });
 
     const guild = this.client.guilds.cache.get(guildId);
@@ -128,7 +130,7 @@ export class Summary {
     proposals.sort((a, b) => a.approvals.length + a.disapprovals.length - (b.approvals.length + b.disapprovals.length));
 
     // Remap proposals with godfathers acceptable decisions
-    const entries: Array<{ proposal: SummaryProposal; members_ids: Snowflake[] }> = [];
+    const entries: { proposal: SummaryProposal; members_ids: Snowflake[] }[] = [];
     for (const proposal of proposals) {
       if (proposal.type === ProposalType.SUGGESTION) {
         if (proposal.corrections[0]) continue;
@@ -141,11 +143,11 @@ export class Summary {
         ...godfatherRole.members
           .filter(
             (member) =>
-              proposal.approvals.some((approval) => approval.user_id === member.id) ||
-              proposal.disapprovals.some((disapproval) => disapproval.user_id === member.id) ||
-              proposal.user_id === member.id
+              proposal.approvals.some((approval) => approval.user_id === member.id)
+              || proposal.disapprovals.some((disapproval) => disapproval.user_id === member.id)
+              || proposal.user_id === member.id,
           )
-          .keys()
+          .keys(),
       ];
 
       entries.push({ proposal, members_ids });
@@ -166,9 +168,9 @@ export class Summary {
           messageLink(
             proposal.type === ProposalType.SUGGESTION ? suggestionsChannelId : correctionsChannelId,
             proposal.message_id!,
-            guild.id
+            guild.id,
           ),
-          member ? proposalType + ' de ' + member.displayName : proposalType
+          member ? proposalType + ' de ' + member.displayName : proposalType,
         );
 
         const line = `${link} ${godfathers}\n`;
@@ -184,25 +186,25 @@ export class Summary {
 
         return acc;
       },
-      { current: '>>> ', pages: [] }
+      { current: '>>> ', pages: [] },
     );
 
     const godFatherMember: Snowflake[] = [...godfatherRole.members.keys()];
 
     // Filter godfathers with a minimal of 10 acceptable decisions
-    const mentions =
-      needMentions &&
-      entries
-        .reduce((acc, { members_ids }) => {
-          for (const member_id of godFatherMember.filter((m) => !members_ids.includes(m))) {
-            const memberScore = acc.get(member_id) ?? 0;
-            acc.set(member_id, memberScore + 1);
-          }
-          return acc;
-        }, new Collection<Snowflake, number>())
-        .filter((score) => score >= 5)
-        .map((_score, member_id) => userMention(member_id))
-        .join(' ');
+    const mentions
+      = needMentions
+        && entries
+          .reduce((acc, { members_ids }) => {
+            for (const member_id of godFatherMember.filter((m) => !members_ids.includes(m))) {
+              const memberScore = acc.get(member_id) ?? 0;
+              acc.set(member_id, memberScore + 1);
+            }
+            return acc;
+          }, new Collection<Snowflake, number>())
+          .filter((score) => score >= 5)
+          .map((_score, member_id) => userMention(member_id))
+          .join(' ');
 
     const summaryChannel = this.client.channels.cache.get(summaryChannelId) as TextChannel;
 
@@ -210,29 +212,30 @@ export class Summary {
     await summaryChannel.bulkDelete(await summaryChannel.messages.fetch());
 
     // Send all summary pages in separate messages
-    for (const index in pages) {
-      const isFirstPage = Number(index) === 0;
-      const isLastPage = Number(index) === pages.length - 1;
+    for (let i = 0; i < pages.length; i++) {
+      const isFirstPage = i === 0;
+      const isLastPage = i === pages.length - 1;
+
       await summaryChannel.send({
         content: (isFirstPage && mentions) || undefined,
         embeds: [
           {
             author: isFirstPage
               ? {
-                  name: "Propositions en attente d'approbation :",
-                  icon_url: this.client.user!.displayAvatarURL({ extension: 'png', size: 128 })
+                  name: 'Propositions en attente d\'approbation :',
+                  icon_url: this.client.user!.displayAvatarURL({ extension: 'png', size: 128 }),
                 }
               : undefined,
-            description: pages[index],
+            description: pages[i],
             color: Colors.SECONDARY,
             footer: isLastPage
               ? {
                   text: 'Blagues API',
-                  icon_url: pages.length > 2 ? this.client.user!.displayAvatarURL({ extension: 'png' }) : undefined
+                  icon_url: pages.length > 2 ? this.client.user!.displayAvatarURL({ extension: 'png' }) : undefined,
                 }
               : undefined,
-            timestamp: isLastPage ? new Date().toISOString() : undefined
-          }
+            timestamp: isLastPage ? new Date().toISOString() : undefined,
+          },
         ],
         components: isLastPage
           ? [
@@ -244,12 +247,12 @@ export class Summary {
                     emoji: '📑',
                     label: 'Mes propositions',
                     customId: 'user_summary',
-                    style: ButtonStyle.Primary
-                  }
-                ]
-              }
+                    style: ButtonStyle.Primary,
+                  },
+                ],
+              },
             ]
-          : []
+          : [],
       });
     }
   }
@@ -259,43 +262,43 @@ export class Summary {
       where: {
         merged: false,
         refused: false,
-        stale: false
+        stale: false,
       },
       orderBy: {
-        created_at: 'asc'
+        created_at: 'asc',
       },
       include: {
         corrections: {
           take: 1,
           orderBy: {
-            created_at: 'desc'
+            created_at: 'desc',
           },
           where: {
             merged: false,
             refused: false,
-            stale: false
-          }
+            stale: false,
+          },
         },
         suggestion: {
           include: {
             corrections: {
               take: 1,
               orderBy: {
-                created_at: 'desc'
+                created_at: 'desc',
               },
               where: {
                 merged: false,
                 refused: false,
-                stale: false
-              }
+                stale: false,
+              },
             },
             approvals: true,
-            disapprovals: true
-          }
+            disapprovals: true,
+          },
         },
         approvals: true,
-        disapprovals: true
-      }
+        disapprovals: true,
+      },
     });
 
     const guild = this.client.guilds.cache.get(guildId);
@@ -310,7 +313,7 @@ export class Summary {
     proposals.sort((a, b) => a.approvals.length + a.disapprovals.length - (b.approvals.length + b.disapprovals.length));
 
     // Remap proposals with godfathers acceptable decisions
-    const entries: Array<{ proposal: SummaryProposal; members_ids: Snowflake[] }> = [];
+    const entries: { proposal: SummaryProposal; members_ids: Snowflake[] }[] = [];
     for (const proposal of proposals) {
       if (proposal.type === ProposalType.SUGGESTION) {
         if (proposal.corrections[0]) continue;
@@ -323,10 +326,10 @@ export class Summary {
         ...godfatherRole.members
           .filter(
             (member) =>
-              proposal.approvals.some((approval) => approval.user_id === member.id) ||
-              proposal.disapprovals.some((disapproval) => disapproval.user_id === member.id)
+              proposal.approvals.some((approval) => approval.user_id === member.id)
+              || proposal.disapprovals.some((disapproval) => disapproval.user_id === member.id),
           )
-          .keys()
+          .keys(),
       ];
       entries.push({ proposal, members_ids });
     }
@@ -334,13 +337,13 @@ export class Summary {
     // Reduce previous data into pages with a length < 4096 (max of embed description size)
     const { description } = entries.reduce(
       (acc, { proposal }, index, array) => {
-        const neededApprovalsCount =
-          proposal.type === ProposalType.SUGGESTION ? neededSuggestionsApprovals : neededCorrectionsApprovals;
+        const neededApprovalsCount
+          = proposal.type === ProposalType.SUGGESTION ? neededSuggestionsApprovals : neededCorrectionsApprovals;
 
         if (
-          proposal.approvals.map((m) => m.user_id).includes(interaction.user.id) ||
-          proposal.disapprovals.map((m) => m.user_id).includes(interaction.user.id) ||
-          proposal.user_id === interaction.user.id
+          proposal.approvals.map((m) => m.user_id).includes(interaction.user.id)
+          || proposal.disapprovals.map((m) => m.user_id).includes(interaction.user.id)
+          || proposal.user_id === interaction.user.id
         ) {
           return acc;
         }
@@ -350,8 +353,8 @@ export class Summary {
           messageLink(
             proposal.type === ProposalType.SUGGESTION ? suggestionsChannelId : correctionsChannelId,
             proposal.message_id!,
-            guild.id
-          )
+            guild.id,
+          ),
         );
         const approvalsCount = Math.max(proposal.approvals.length, proposal.disapprovals.length);
 
@@ -371,7 +374,7 @@ export class Summary {
 
         return acc;
       },
-      { description: '', count: 0 }
+      { description: '', count: 0 },
     );
 
     // Send all summary pages in separate messages
@@ -379,18 +382,18 @@ export class Summary {
       embeds: [
         {
           author: {
-            name: "Propositions en attente d'approbation:"
+            name: 'Propositions en attente d\'approbation:',
           },
-          description: blockQuote(description || "Vous n'avez aucune proposition en cours d'approbation."),
+          description: blockQuote(description || 'Vous n\'avez aucune proposition en cours d\'approbation.'),
           color: Colors.SECONDARY,
           footer: {
             text: 'Blagues API',
-            icon_url: this.client.user?.displayAvatarURL({ extension: 'png' })
+            icon_url: this.client.user?.displayAvatarURL({ extension: 'png' }),
           },
-          timestamp: new Date().toISOString()
-        }
+          timestamp: new Date().toISOString(),
+        },
       ],
-      ephemeral: true
+      ephemeral: true,
     });
   }
 }

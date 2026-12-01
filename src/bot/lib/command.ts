@@ -1,9 +1,9 @@
 import {
-  ApplicationCommandData,
+  type ApplicationCommandData,
   ApplicationCommandType,
-  ButtonInteraction,
-  CommandInteraction,
-  InteractionResponse
+  type ButtonInteraction,
+  type CommandInteraction,
+  type InteractionResponse,
 } from 'discord.js';
 
 type ApplicationCommandDataWithChannel = ApplicationCommandData & {
@@ -29,13 +29,13 @@ export default abstract class Command {
         nameLocalizations: this.raw.nameLocalizations,
         description: this.raw.description,
         type: this.raw.type,
-        options: this.raw.options
+        options: this.raw.options,
       };
     }
 
     return {
       name: this.name,
-      type: this.raw.type
+      type: this.raw.type,
     };
   }
 

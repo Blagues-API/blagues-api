@@ -1,15 +1,15 @@
 import {
-  APIEmbed,
+  type APIEmbed,
   ButtonStyle,
-  CommandInteraction,
+  type CommandInteraction,
   ComponentType,
-  GuildMember,
-  Message,
-  TextChannel
+  type GuildMember,
+  type Message,
+  type TextChannel,
 } from 'discord.js';
 import { diffWords } from 'diff';
 import { godfatherRoleId } from '../constants';
-import { waitForInteraction } from './waitFor';
+import { waitForInteraction } from './wait-for';
 
 export function isEmbedable(channel: TextChannel): boolean {
   const permissions = channel.permissionsFor(channel.guild.members.me!);
@@ -43,26 +43,26 @@ export async function paginate(
   embed: APIEmbed,
   pages: string[],
   page = 0,
-  oldMessage: Message<true> | null = null
+  oldMessage: Message<true> | null = null,
 ): Promise<void> {
-  const message =
-    oldMessage ||
-    (await interaction.reply({
-      embeds: [embed],
-      components:
+  const message
+    = oldMessage
+      || (await interaction.reply({
+        embeds: [embed],
+        components:
         pages.length > 1
           ? [
               {
                 type: ComponentType.ActionRow,
                 components: [
                   { type: ComponentType.Button, label: 'Précedent', style: ButtonStyle.Primary, customId: 'last' },
-                  { type: ComponentType.Button, label: 'Suivant', style: ButtonStyle.Primary, customId: 'next' }
-                ]
-              }
+                  { type: ComponentType.Button, label: 'Suivant', style: ButtonStyle.Primary, customId: 'next' },
+                ],
+              },
             ]
           : [],
-      fetchReply: true
-    }));
+        fetchReply: true,
+      }));
 
   if (pages.length <= 1) return;
 
@@ -70,25 +70,27 @@ export async function paginate(
     const buttonInteraction = await waitForInteraction({
       componentType: ComponentType.Button,
       message,
-      user: interaction.user
+      user: interaction.user,
     });
 
     if (!buttonInteraction) return;
 
     switch (buttonInteraction.customId) {
-      case 'last':
+      case 'last': {
         page = (page > 0 ? page : pages.length) - 1;
         break;
-      case 'next':
+      }
+      case 'next': {
         page = page < pages.length - 1 ? page + 1 : 0;
         break;
+      }
     }
 
     embed.description = pages[page];
-    embed.footer = { ...(embed.footer ?? {}), text: `Page ${page + 1}/${pages.length} • Blagues-API` };
+    embed.footer = { ...embed.footer, text: `Page ${page + 1}/${pages.length} • Blagues-API` };
 
     await buttonInteraction.update({ embeds: [embed] });
-  } catch (error) {
+  } catch {
     // TODO: Catch les erreurs
   }
 

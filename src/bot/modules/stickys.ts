@@ -1,5 +1,5 @@
 import { stripIndents } from 'common-tags';
-import { APIEmbed, blockQuote, bold, channelMention, Client, Message, quote, Snowflake, TextChannel } from 'discord.js';
+import { type APIEmbed, blockQuote, bold, channelMention, type Client, type Message, quote, type Snowflake, type TextChannel } from 'discord.js';
 import { Colors, commandsChannelId, correctionsChannelId, suggestionsChannelId } from '../constants';
 import Jokes from '../../jokes';
 
@@ -11,8 +11,8 @@ export class Stickys {
     this.client = client;
 
     this.messages = {
-      [suggestionsChannelId]: this.suggestsMessage,
-      [correctionsChannelId]: this.correctionsMessage
+      [suggestionsChannelId]: () => this.suggestsMessage(),
+      [correctionsChannelId]: () => this.correctionsMessage(),
     };
   }
 
@@ -32,7 +32,7 @@ export class Stickys {
       title: 'Bienvenue à toi ! 👋',
       description: stripIndents`
         Si tu le souhaites, tu peux proposer tes blagues afin qu'elles soient ajoutées à l'API Blagues-API, elle regroupe actuellement ${bold(
-          String(Jokes.count)
+          String(Jokes.count),
         )} blagues françaises.
         Elles sont toutes issues de ce salon proposées par la communauté.
 
@@ -46,10 +46,10 @@ export class Stickys {
             - Ponctuation de fin de phrase si elle contient un verbe.
             - 130 caractères maximum par partie d'une blague.
             - Majuscule en début de phrase à moins quelle ne soit précédée de \`...\`
-          `)
-        }
+          `),
+        },
       ],
-      color: Colors.SECONDARY
+      color: Colors.SECONDARY,
     };
   }
 
@@ -58,12 +58,12 @@ export class Stickys {
       title: 'Bienvenue à toi ! 👋',
       description: stripIndents`
         Si tu le souhaites, tu peux proposer des corrections aux blagues de l'API Blagues API qui regroupe actuellement ${bold(
-          String(Jokes.count)
+          String(Jokes.count),
         )} blagues françaises.
 
         ${quote(`\`/correction\` dans le salon ${channelMention(commandsChannelId)}`)}
         `,
-      color: Colors.SECONDARY
+      color: Colors.SECONDARY,
     };
   }
 

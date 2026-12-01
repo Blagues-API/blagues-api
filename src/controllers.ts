@@ -1,6 +1,6 @@
 import { compareTwoStrings } from 'string-similarity';
 import Jokes from './jokes';
-import { Categories, Category, Joke } from './typings';
+import { Categories, type Category, type Joke } from './typings';
 import { random } from './utils';
 
 export interface JokeResponse {
@@ -16,7 +16,7 @@ export function randomJoke(disallow?: string[]): JokeResponse {
 
     if (typesForbidden.some((type) => !Categories.includes(type as Category))) {
       return {
-        error: true
+        error: true,
       };
     }
   }
@@ -24,21 +24,21 @@ export function randomJoke(disallow?: string[]): JokeResponse {
   return {
     error: false,
     response: random(
-      typesForbidden.length ? Jokes.list.filter((joke: Joke) => !typesForbidden.includes(joke.type)) : Jokes.list
-    )
+      typesForbidden.length > 0 ? Jokes.list.filter((joke: Joke) => !typesForbidden.includes(joke.type)) : Jokes.list,
+    ),
   };
 }
 
 export function randomJokeByType(type: string): JokeResponse {
   if (!Categories.includes(type as Category)) {
     return {
-      error: true
+      error: true,
     };
   }
 
   return {
     error: false,
-    response: random(Jokes.list.filter((joke) => joke.type === type))
+    response: random(Jokes.list.filter((joke) => joke.type === type)),
   };
 }
 
@@ -49,7 +49,7 @@ export function randomJokeByKeywords(keys: string | string[], type?: string | st
 
   return {
     error: false,
-    response
+    response,
   };
 }
 
@@ -62,7 +62,7 @@ export function jokeByQuestion(question: string): Joke | null {
 }
 
 export function jokesByKeywords(query: string | string[], disallow?: string | string[]) {
-  const jokes = !disallow ? Jokes['list'] : Jokes.list.filter((joke) => !disallow.includes(joke['type']));
+  const jokes = disallow ? Jokes.list.filter((joke) => !disallow.includes(joke['type'])) : Jokes['list'];
   return jokes.filter((joke) => checkKeywordsInJoke(joke, query));
 }
 
@@ -73,5 +73,5 @@ export function checkKeywordsInJoke(joke: Joke, query: string | string[]) {
       if (compareTwoStrings(word, key) >= 0.95) return true;
     }
   });
-  return Array.from(new Set(word)).length >= keywords.length;
+  return new Set(word).size >= keywords.length;
 }

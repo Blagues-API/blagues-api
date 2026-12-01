@@ -1,4 +1,4 @@
-version: '3'
+version: "3"
 services:
   app:
     container_name: blagues_api_dev
@@ -7,12 +7,12 @@ services:
       dockerfile: ./docker/Dockerfile.dev
     volumes:
       - ./src:/app/src
-      - ./blagues.json:/app/blagues.json
+      - ./data/blagues.json:/app/data/blagues.json
       - ./prisma:/app/prisma
     env_file:
       - ./.env
     ports:
-      - '127.0.0.1:4000:4000'
+      - "127.0.0.1:4000:4000"
     networks:
       - global_dev
 
@@ -30,20 +30,20 @@ services:
     depends_on:
       - app
     ports:
-      - '127.0.0.1:3000:3000'
-      - '24678:24678'
+      - "127.0.0.1:3000:3000"
+      - "24678:24678"
     networks:
       - global_dev
 
   postgres:
     container_name: blagues_api_postgres_dev
-    image: 'postgres:13'
+    image: "postgres:13"
     volumes:
       - data:/var/lib/postgresql/data
     env_file:
       - ./.env
     ports:
-      - '127.0.0.1:5440:5432'
+      - "127.0.0.1:5440:5432"
     networks:
       - global_dev
 

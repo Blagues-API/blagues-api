@@ -1,15 +1,16 @@
-import { FastifyInstance, FastifyRequest } from 'fastify';
+import { type FastifyInstance, type FastifyRequest } from 'fastify';
 import Jokes from '../../jokes';
 import { Categories, CategoriesRefs } from '../../typings';
 import { jokeById, jokesByKeywords, randomJoke, randomJokeByType } from '../../controllers';
 import { BadRequest, JokeNotFound, NoContent, SearchRequestKeywordTooLong, SearchTooManyKeywords } from '../Errors';
-import { JokeIdRequest, JokeTypeRequest, OptionalDisallowRequest, SearchRequest } from '../types';
+import { type JokeIdRequest, type JokeTypeRequest, type OptionalDisallowRequest, type SearchRequest } from '../types';
 
-export default async (fastify: FastifyInstance): Promise<void> => {
+// eslint-disable-next-line @typescript-eslint/require-await
+export default async function jokesRoute(fastify: FastifyInstance): Promise<void> {
   fastify.route({
     url: '*',
     method: 'GET',
-    handler: async () => 'Check documentation: https://www.blagues-api.fr/'
+    handler: () => 'Check documentation: https://www.blagues-api.fr/',
   });
 
   fastify.route({
@@ -17,9 +18,9 @@ export default async (fastify: FastifyInstance): Promise<void> => {
     method: 'GET',
     handler: async (_req: FastifyRequest, res) => {
       return res.code(200).send({
-        count: Jokes.count
+        count: Jokes.count,
       });
-    }
+    },
   });
 
   fastify.route({
@@ -29,9 +30,9 @@ export default async (fastify: FastifyInstance): Promise<void> => {
       return res.code(200).send({
         count: Categories.length,
         accepted_types: Categories,
-        keys: CategoriesRefs
+        keys: CategoriesRefs,
       });
-    }
+    },
   });
 
   fastify.route({
@@ -47,7 +48,7 @@ export default async (fastify: FastifyInstance): Promise<void> => {
         return res.status(404).send(NoContent);
       }
       return res.status(200).send(joke.response);
-    }
+    },
   });
 
   fastify.route({
@@ -60,7 +61,7 @@ export default async (fastify: FastifyInstance): Promise<void> => {
         return res.status(400).send(BadRequest);
       }
       return res.status(200).send(joke.response);
-    }
+    },
   });
 
   fastify.route({
@@ -73,14 +74,14 @@ export default async (fastify: FastifyInstance): Promise<void> => {
         return res.status(404).send(JokeNotFound);
       }
       return res.status(200).send(joke);
-    }
+    },
   });
 
   fastify.route({
     url: '/search',
     method: 'GET',
     onRequest: fastify.apiAuth,
-    handler: async (req: SearchRequest, res) => {
+    handler: (req: SearchRequest, res) => {
       if (!req.query.query) {
         return res.status(400).send(BadRequest);
       }
@@ -95,6 +96,6 @@ export default async (fastify: FastifyInstance): Promise<void> => {
         return res.status(404).send(JokeNotFound);
       }
       return res.status(200).send(joke);
-    }
+    },
   });
 };

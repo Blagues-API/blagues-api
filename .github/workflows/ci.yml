@@ -5,46 +5,31 @@ on:
     branches:
       - dev
   pull_request:
-    branches:
-      - dev
 
 jobs:
   ci:
-    runs-on: ${{ matrix.os }}
-
-    strategy:
-      matrix:
-        os: [ubuntu-latest]
-        node: [18.4.0]
+    runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout 🛎
-        uses: actions/checkout@master
-
-      - name: Setup node env 🏗
-        uses: actions/setup-node@b39b52d1213e96004bfcb1c61a8a6fa8ab84f3e8 # v4.0.1
+      - name: Checkout
+        uses: actions/checkout@v4
         with:
-          node-version: ${{ matrix.node }}
-          check-latest: true
+          fetch-depth: 0
 
-      - name: Get yarn cache directory path 🛠
-        id: yarn-cache-dir-path
-        run: echo "::set-output name=dir::$(yarn cache dir)"
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
 
-      - name: Cache node_modules 📦
-        uses: actions/cache@3624ceb22c1c5a301c8db4169662070a689d9ea8 # v4.1.1
-        id: yarn-cache
+      - name: Setup node env and cache
+        uses: actions/setup-node@v4
         with:
-          path: ${{ steps.yarn-cache-dir-path.outputs.dir }}
-          key: ${{ runner.os }}-yarn-${{ hashFiles('**/yarn.lock') }}
-          restore-keys: |
-            ${{ runner.os }}-yarn-
+          node-version: 22
+          cache: "pnpm"
 
-      - name: Install dependencies 👨🏻‍💻
-        run: yarn
+      - name: Install dependencies
+        run: pnpm install
 
-      - name: Run linter 👀
-        run: yarn lint
+      - name: Run linter
+        run: pnpm lint
 
-      - name: Run typescript build
-        run: npx tsc
+      - name: Run typecheck
+        run: pnpm typecheck

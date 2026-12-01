@@ -4,4 +4,4 @@ import Tesseract from './tesseract';
 
 const app = new Tesseract();
 
-app.init();
+void app.init();

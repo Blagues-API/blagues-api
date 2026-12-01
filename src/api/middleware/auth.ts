@@ -1,8 +1,8 @@
-import { FastifyInstance, FastifyPluginAsync, FastifyReply, FastifyRequest } from 'fastify';
+import { type FastifyInstance, type FastifyPluginAsync, type FastifyReply, type FastifyRequest } from 'fastify';
 import fp from 'fastify-plugin';
 import jwt from 'jsonwebtoken';
 import { AuthHeaderBadFormat, AuthHeaderInvalidToken, AuthHeaderMissing } from '../Errors';
-import { AuthPayload } from '../types';
+import { type AuthPayload } from '../types';
 
 declare module 'fastify' {
   interface FastifyRequest {
@@ -10,10 +10,11 @@ declare module 'fastify' {
   }
 
   interface FastifyInstance {
-    apiAuth(): void;
+    apiAuth: (request: FastifyRequest, reply: FastifyReply) => Promise<void>;
   }
 }
 
+// eslint-disable-next-line @typescript-eslint/require-await
 const middleware: FastifyPluginAsync = async (fastify: FastifyInstance): Promise<void> => {
   fastify.decorateRequest('auth', null);
 
@@ -22,7 +23,7 @@ const middleware: FastifyPluginAsync = async (fastify: FastifyInstance): Promise
     if (!bearerToken) {
       return reply.code(401).send(AuthHeaderMissing);
     }
-    if (bearerToken.substring(0, 7) !== 'Bearer ') {
+    if (bearerToken.slice(0, 7) !== 'Bearer ') {
       return reply.code(401).send(AuthHeaderBadFormat);
     }
 
@@ -30,7 +31,7 @@ const middleware: FastifyPluginAsync = async (fastify: FastifyInstance): Promise
 
     try {
       request.auth = jwt.verify(token, process.env.JWT_TOKEN!) as AuthPayload;
-    } catch (error) {
+    } catch {
       return reply.code(401).send(AuthHeaderInvalidToken);
     }
   });

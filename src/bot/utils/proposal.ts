@@ -1,5 +1,5 @@
-import { APIEmbed, Message, MessageContextMenuCommandInteraction } from 'discord.js';
-import { Proposals } from '../../typings';
+import { type APIEmbed, type Message, type MessageContextMenuCommandInteraction } from 'discord.js';
+import { type Proposals } from '../../typings';
 import { renderGodfatherLine } from '../modules/godfathers';
 import { Colors, dataSplitRegex } from '../constants';
 import { interactionProblem } from './embeds';
@@ -8,7 +8,7 @@ import { ProposalType } from '@prisma/client';
 export async function updateProposalEmbed(
   interaction: MessageContextMenuCommandInteraction<'cached'>,
   proposal: Proposals,
-  embed: APIEmbed
+  embed: APIEmbed,
 ) {
   const godfathers = await renderGodfatherLine(interaction, proposal);
   const field = embed.fields?.[embed.fields.length - 1];
@@ -26,7 +26,7 @@ export async function updateProposalEmbed(
 export async function checkProposalStatus<T extends Proposals>(
   interaction: MessageContextMenuCommandInteraction<'cached'>,
   proposal: T,
-  message: Message
+  message: Message,
 ) {
   const embed = message.embeds[0].toJSON();
   const proposal_type = proposal.type === ProposalType.SUGGESTION ? 'Suggestion' : 'Correction';
@@ -34,7 +34,7 @@ export async function checkProposalStatus<T extends Proposals>(
     if (!embed.footer) {
       embed.color = Colors.ACCEPTED;
       embed.footer = {
-        text: `${proposal_type} déjà traitée`
+        text: `${proposal_type} déjà traitée`,
       };
 
       const field = embed.fields?.[embed.fields.length - 1];

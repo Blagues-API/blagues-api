@@ -36,24 +36,24 @@ Rendez-vous sur la page des [issues](https://github.com/Blagues-API/blagues-api/
 Le projet fonctionne avec Docker, il vous permettra d'obtenir le même environnement qu'en production.<br>
 Si vous êtes sous Windows ou Mac, il vous faudra installer [Docker Desktop](https://www.docker.com/products/docker-desktop).
 
-⚠️ Si vous souhaitez tout de même contribuer au projet sans utiliser Docker veillez à installer et exécuter les mêmes scripts que ceux qui sont faits dans le fichier [Dockerfile.dev](https://github.com/Blagues-API/blagues-api/blob/dev/docker/Dockerfile.dev) de développement, ensuite lancez l'instance de développement avec la commande `yarn dev:legacy`.
+⚠️ Si vous souhaitez tout de même contribuer au projet sans utiliser Docker veillez à installer et exécuter les mêmes scripts que ceux qui sont faits dans le fichier [Dockerfile.dev](https://github.com/Blagues-API/blagues-api/blob/dev/docker/Dockerfile.dev) de développement, ensuite lancez l'instance de développement avec la commande `pnpm dev:legacy`.
 
 ### Installation des dépendances du projet
 
 ```bash
-yarn install # npm install
+pnpm install # npm install
 ```
 
 ### Génération de l'image de développement Docker
 
 ```bash
-yarn dev:build # npm run dev:build
+pnpm dev:build # npm run dev:build
 ```
 
 ### Lancement de l'instance de développement
 
 ```bash
-yarn dev # npm run dev
+pnpm dev # npm run dev
 ```
 
 🎉 Votre instance est lancée, vous pouvez dès à présent vous lancer dans le développement de l'issue choisie
