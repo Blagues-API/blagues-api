@@ -142,7 +142,7 @@ export class Votes {
       // Only abord errors
       return null;
     }
-    if (messageReaction.message.author?.id !== messageReaction.client.user.id) return null;
+    if (!messageReaction.client.user || messageReaction.message.author?.id !== messageReaction.client.user.id) return null;
     return messageReaction;
   }
 

@@ -67,7 +67,7 @@ export const Stats = {
           En attente: **${corrections.filter((s) => !s.refused && !s.merged).length}**
           Acceptées: **${corrections.filter((s) => s.merged).length}**
           Votes: **${reaction.up} ${corrections_votes.filter((v) => v.type === VoteType.UP).length} ${reaction.down} ${
-            suggest_votes.filter((v) => v.type === VoteType.DOWN).length
+            corrections_votes.filter((v) => v.type === VoteType.DOWN).length
           }**
         `,
         inline: true,

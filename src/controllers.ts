@@ -62,7 +62,8 @@ export function jokeByQuestion(question: string): Joke | null {
 }
 
 export function jokesByKeywords(query: string | string[], disallow?: string | string[]) {
-  const jokes = disallow ? Jokes.list.filter((joke) => !disallow.includes(joke['type'])) : Jokes['list'];
+  const disallowTypes = disallow ? (Array.isArray(disallow) ? disallow : [disallow]) : [];
+  const jokes = disallowTypes.length > 0 ? Jokes.list.filter((joke) => !disallowTypes.includes(joke.type)) : Jokes.list;
   return jokes.filter((joke) => checkKeywordsInJoke(joke, query));
 }
 

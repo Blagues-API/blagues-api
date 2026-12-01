@@ -27,5 +27,9 @@ process.on('uncaughtException', (error) => {
 
 process.on('unhandledRejection', (error) => {
   if (process.env.SENTRY_DSN) Sentry.captureException(error);
-  console.error((error instanceof Error) ? error : console.trace(error));
+  if (error instanceof Error) {
+    console.error(error);
+  } else {
+    console.trace(error);
+  }
 });

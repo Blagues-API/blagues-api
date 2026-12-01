@@ -44,7 +44,7 @@ export const MissingKey: Error = {
 };
 export const NoContent: Error = {
   status: 404,
-  error: 'Bad Request',
+  error: 'Not Found',
   message: 'All types have been disabled',
 };
 export const AuthHeaderMissing: Error = {

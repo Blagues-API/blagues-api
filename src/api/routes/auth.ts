@@ -34,7 +34,7 @@ export default async function auth(fastify: FastifyInstance): Promise<void> {
         });
       } catch (error) {
         console.error(error);
-        return res.code(401).send({ error });
+        return res.code(401).send({ error: 'Authentication failed' });
       }
     },
   });

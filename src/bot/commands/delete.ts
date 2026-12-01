@@ -39,7 +39,11 @@ export default class DeleteCommand extends Command {
 
   async run(interaction: ChatInputCommandInteraction<'cached'>) {
     const query = interaction.options.getString('query', true);
-    const joke = Number.isNaN(query) ? jokeByQuestion(query)! : jokeById(Number(query))!;
+    const joke = Number.isNaN(Number(query)) ? jokeByQuestion(query) : jokeById(Number(query));
+
+    if (!joke) {
+      return interaction.reply(interactionProblem('Blague introuvable.'));
+    }
 
     const embed: APIEmbed = {
       author: {
