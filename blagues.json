@@ -1677,7 +1677,7 @@
     "id": 280,
     "type": "global",
     "joke": "Que fait un hibou dans une bibliothèque ?",
-    "answer": "Hibouqine !"
+    "answer": "Hibouquine !"
   },
   {
     "id": 281,
@@ -1970,7 +1970,7 @@
   {
     "id": 329,
     "type": "dark",
-    "joke": "Ta mère est tellement grosse.",
+    "joke": "Ta mère est tellement grosse...",
     "answer": "Que quand elle sort y a une éclipse."
   },
   {
@@ -2090,8 +2090,8 @@
   {
     "id": 349,
     "type": "limit",
-    "joke": "Pourquoi les pharaons ont ils 2 fesses ?",
-    "answer": "Parce qu'Anubis !"
+    "joke": "Pourquoi les pharaons ont-ils 2 fesses ?",
+    "answer": "Parce qu'AnuBis !"
   },
   {
     "id": 350,
@@ -2846,7 +2846,7 @@
   {
     "id": 475,
     "type": "global",
-    "joke": "Pourquoi Hulk, a-t-il un beau jardin ?",
+    "joke": "Pourquoi Hulk a-t-il un beau jardin ?",
     "answer": "Parce qu'il a la main verte."
   },
   {
@@ -2871,7 +2871,7 @@
     "id": 479,
     "type": "dark",
     "joke": "Comment un parachutiste aveugle sait-il qu'il va bientôt atterrir ?",
-    "answer": "Lorsqu'il s'aperçoit, il y a du mou à la laisse de son chien."
+    "answer": "Lorsqu'il s'aperçoit qu'il y a du mou à la laisse de son chien."
   },
   {
     "id": 480,
@@ -5492,7 +5492,7 @@
   {
     "id": 919,
     "type": "dark",
-    "joke": "Hitler se rend à Auschwitz et va voir une petite fille : Bonjour, ma petite, quel âge as-tu ? J'aurai 8 ans demain !",
+    "joke": "Hitler se rend à Auschwitz et va voir une petite fille. - Bonjour, ma petite, quel âge as-tu ? - J'aurai 8 ans demain !",
     "answer": "C'est bien d'être optimiste."
   },
   {
@@ -5600,8 +5600,8 @@
   {
     "id": 937,
     "type": "dark",
-    "joke": "Quelle différence entre un cornichon et un corbillard ?",
-    "answer": "Aucune, ils accompagnent tous les deux de la viande froide !"
+    "joke": "Quel est le point commun entre un cornichon et un corbillard ?",
+    "answer": "Ils accompagnent tous les deux de la viande froide !"
   },
   {
     "id": 938,
@@ -6153,7 +6153,7 @@
     "id": 1030,
     "type": "global",
     "joke": "Je vais appeler mon enfant Plainte.",
-    "answer": "Au moins, je pourrais porter Plainte."
+    "answer": "Ainsi, je pourrais porter Plainte."
   },
   {
     "id": 1031,
@@ -7160,8 +7160,8 @@
   {
     "id": 1200,
     "type": "limit",
-    "joke": "C'est quoi la différence entre un homme et un sapin de Noël ?",
-    "answer": "Le nombre de boules"
+    "joke": "Quelle est la différence entre un homme et un sapin de Noël ?",
+    "answer": "Le nombre de boules."
   },
   {
     "id": 1201,
@@ -7712,7 +7712,7 @@
   {
     "id": 1293,
     "type": "dark",
-    "joke": "Si on remplaçait tous les animaux du parc Marineland par des partisans du FN...",
+    "joke": "Si on remplaçait tous les animaux du parc Marineland par des partisans du RN...",
     "answer": "... le parc porterait toujours très bien son nom."
   },
   {
@@ -9374,7 +9374,7 @@
   {
     "id": 1578,
     "type": "global",
-    "joke": "Deux poisons se cognent, un poison dit à l’autre :",
+    "joke": "Deux poissons se cognent, un poisson dit à l’autre :",
     "answer": "Désolé, je ne t’avais pas vu, j’avais de l’eau dans les yeux."
   },
   {
@@ -11078,7 +11078,7 @@
   {
     "id": 1863,
     "type": "limit",
-    "joke": "Que fait un nain pour se torcher?",
+    "joke": "Que fait un nain pour se torcher ?",
     "answer": "Il court dans l'herbe..."
   },
   {
@@ -11607,7 +11607,7 @@
     "id": 1951,
     "type": "global",
     "joke": "Quelle est la fée que les enfants détestent ?",
-    "answer": "La féé Tédevoir"
+    "answer": "La fée Tédevoir"
   },
   {
     "id": 1952,
@@ -11683,7 +11683,7 @@
   },
   {
     "id": 1964,
-    "type": "global",
+    "type": "beauf",
     "joke": "Un ouvrier à son collègue :  - Le patron, c'est comme les poils, j’en ais plein le cul",
     "answer": "Le patron qui passait derrière au même moment rétorque :  - Les primes, c'est comme les couilles, c’est suspendu"
   },
@@ -11707,7 +11707,7 @@
   },
   {
     "id": 1968,
-    "type": "global",
+    "type": "limit",
     "joke": "Mr. et Mme. Potenpoche ont une fille.  Comment s'appelle-t-elle ?",
     "answer": "Jessica"
   },
@@ -12303,7 +12303,7 @@
     "id": 2077,
     "type": "limit",
     "joke": "Maman maman, comment tu m'as fait ?",
-    "answer": "Tu sais il y a plusieurs facteurs qui sont rentrés dans ta conception."
+    "answer": "Tu sais, il y a plusieurs facteurs qui sont rentrés dans ta conception."
   },
   {
     "id": 2078,
@@ -12356,7 +12356,7 @@
   {
     "id": 2089,
     "type": "limit",
-    "joke": "Une fourchette c’est une petite fourche, une camionnette est un petit camion. Et Qu’es ce qu’une salopette ?",
+    "joke": "Une fourchette est une petite fourche, une camionnette est un petit camion. Mais qu’est-ce qu’une salopette ?",
     "answer": "Une petite salope."
   },
   {
@@ -12399,7 +12399,7 @@
     "id": 2098,
     "type": "limit",
     "joke": "Quel est le point commun entre un chien et toi ?",
-    "answer": "Vous jouez tout les deux avec votre queue."
+    "answer": "Vous jouez tous les deux avec votre queue."
   },
   {
     "id": 2099,
@@ -12693,7 +12693,7 @@
     "id": 2152,
     "type": "global",
     "joke": "La vie mettra toujours des pierres sur ton chemin.",
-    "answer": "À toi de voir sur qui tu veux les lancer"
+    "answer": "À toi de voir sur qui tu veux les lancer."
   },
   {
     "id": 2153,
@@ -12926,7 +12926,7 @@
   {
     "id": 2194,
     "type": "dark",
-    "joke": "En Suède, ils ont du fer et ils ne savent pas quoi en foutre",
+    "joke": "En Suède, ils ont du fer mais ne savent pas quoi en foutre.",
     "answer": "Au Vatican, c'est l'inverse."
   },
   {
@@ -13940,7 +13940,7 @@
   {
     "id": 2366,
     "type": "dark",
-    "joke": "Comment s'appelle le meilleur ami de Bon l'éponge ?",
+    "joke": "Comment s'appelle le meilleur ami de Bob l'éponge ?",
     "answer": "Le petit Grégory."
   },
   {
@@ -14930,7 +14930,7 @@
   {
     "id": 2531,
     "type": "dark",
-    "joke": "Qu'es ce que un arabe sans bras ?",
+    "joke": "Qu'est-ce qu'un arabe sans bras ?",
     "answer": "Une personne de confiance."
   },
   {
@@ -15278,7 +15278,7 @@
   {
     "id": 2589,
     "type": "beauf",
-    "joke": "Pourquoi les hommes ne respecte t'il pas la loi ?",
+    "joke": "Pourquoi les hommes ne respectent-ils pas la loi ?",
     "answer": "Parce qu'elle n'est pas au masculin."
   },
   {
@@ -15297,7 +15297,7 @@
     "id": 2592,
     "type": "limit",
     "joke": "Le sexe, c'est un peu comme les équations.",
-    "answer": "A partir de 3 inconnues ça devient intéressant."
+    "answer": "À partir de 3 inconnues, ça devient intéressant."
   },
   {
     "id": 2593,
@@ -15470,7 +15470,7 @@
   {
     "id": 2621,
     "type": "dark",
-    "joke": "Avant j'étais raciste, mais j'ai perdu mon rasime.",
+    "joke": "Avant, j'étais raciste, mais j'ai perdu mon racisme.",
     "answer": "Un arabe me l'a volé."
   },
   {
@@ -15860,7 +15860,7 @@
   {
     "id": 2686,
     "type": "beauf",
-    "joke": "Arriver à un certain âge, lorsqu'un femme vous demande si vous en avez une petite ou une grosse, …",
+    "joke": "Arriver à un certain âge, lorsqu'une femme vous demande si vous en avez une petite ou une grosse, …",
     "answer": "… elle parle de votre retraite."
   },
   {
@@ -16143,7 +16143,7 @@
     "id": 2733,
     "type": "global",
     "joke": "Quel est le comble pour un policier ?",
-    "answer": "Arrêter les oiseaux parce qu'ils volent !"
+    "answer": "D'arrêter les oiseaux parce qu'ils volent !"
   },
   {
     "id": 2734,
@@ -16201,7 +16201,7 @@
   },
   {
     "id": 2743,
-    "type": "global",
+    "type": "limit",
     "joke": "Toto, à quoi sert un fusil ? À fusilier !  À quoi sert une mitraillette ?  À mitrailler ! Et à quoi sert un tank ?",
     "answer": "À tankuler !"
   },
@@ -16222,5 +16222,551 @@
     "type": "dark",
     "joke": "Ceux de droite sont racistes...",
     "answer": "... il ne faut pas se voiler la face."
+  },
+  {
+    "id": 2747,
+    "type": "global",
+    "joke": "Un électricien et un plombier font un combat de judo, lequel gagne ?",
+    "answer": "L'électricien, car il connaît toutes les prises !"
+  },
+  {
+    "id": 2748,
+    "type": "global",
+    "joke": "Un jour, les flemmards domineront le monde.",
+    "answer": "Mais pas demain. La flemme."
+  },
+  {
+    "id": 2749,
+    "type": "global",
+    "joke": "Pourquoi les vaches ne parlent pas ?",
+    "answer": "Parce que sur la grange, c'est écrit \"la ferme\"."
+  },
+  {
+    "id": 2750,
+    "type": "dark",
+    "joke": "C'est une mauvaise idée de prendre un pilote arabe pour...",
+    "answer": "faire plusieurs tours des États-Unis."
+  },
+  {
+    "id": 2751,
+    "type": "dark",
+    "joke": "Peut-on dire 'adieu' quand on n'est pas croyant ?",
+    "answer": "Remarque, j'ai bien un ami manchot qui dit 'à demain'"
+  },
+  {
+    "id": 2752,
+    "type": "dark",
+    "joke": "En vieillissant, je me surprends à regretter toutes les personnes que j'ai perdu au fil des années.",
+    "answer": "Peut-être que guide de randonnée n'était pas un métier fait pour moi."
+  },
+  {
+    "id": 2753,
+    "type": "global",
+    "joke": "Pourquoi les belges aiment bien les blagues ?",
+    "answer": "Parce qu’ils en rient trois fois : quand on leur raconte, que on leur explique et quand ils les comprennent."
+  },
+  {
+    "id": 2754,
+    "type": "dark",
+    "joke": "Comment s'appelle le meilleur ami de Bon l'éponge ?",
+    "answer": "Le petit Grégory."
+  },
+  {
+    "id": 2755,
+    "type": "global",
+    "joke": "Ne pensez surtout pas que les Ch'tis soient idiots.",
+    "answer": "Certains sont sur Douai."
+  },
+  {
+    "id": 2756,
+    "type": "global",
+    "joke": "Quel est le comble pour un policier ?",
+    "answer": "Arrêter les oiseaux parce qu'ils volent !"
+  },
+  {
+    "id": 2757,
+    "type": "limit",
+    "joke": "Quel est le point commun entre un marteau piqueur et un somalien ?",
+    "answer": "Les deux crèvent la dalle."
+  },
+  {
+    "id": 2758,
+    "type": "dark",
+    "joke": "Quelle est la différence entre un wagon rempli de balles de ping pong et un wagon rempli de juifs ?",
+    "answer": "Il y en a un qu'on ne peut pas décharger à la fourche."
+  },
+  {
+    "id": 2759,
+    "type": "dark",
+    "joke": "Quelle est la partie la plus blanche chez un noir ?",
+    "answer": "Son maître"
+  },
+  {
+    "id": 2760,
+    "type": "beauf",
+    "joke": "Si l'hiver, dans la brume, on s'enrhume...",
+    "answer": "est-ce que l'été, avec la canicule, on s'encule ?"
+  },
+  {
+    "id": 2761,
+    "type": "global",
+    "joke": "Quel est le restaurant préféré de Donald Trump ?",
+    "answer": "McDonald's, parce qu'il est toujours dans la sauce..."
+  },
+  {
+    "id": 2762,
+    "type": "dark",
+    "joke": "Si on remplaçait tous les animaux du parc Marineland par des partisans du FN...",
+    "answer": "... le parc porterait toujours très bien son nom."
+  },
+  {
+    "id": 2763,
+    "type": "dark",
+    "joke": "Quel est le point commun entre un shérif retraité et un ancien juif reconverti ?",
+    "answer": "Ils ont tous les deux rendu leur étoile."
+  },
+  {
+    "id": 2764,
+    "type": "dark",
+    "joke": "Comment appelle-t-on une révolte dans des camps de concentration ?",
+    "answer": "Star wars"
+  },
+  {
+    "id": 2765,
+    "type": "dark",
+    "joke": "Qu’est ce qui est long, noir, et qui pue ?",
+    "answer": "La fils d’attente devant la CAF"
+  },
+  {
+    "id": 2766,
+    "type": "global",
+    "joke": "J'ai raconté une blague en chimie.",
+    "answer": "Il n'y a eu aucune réaction."
+  },
+  {
+    "id": 2767,
+    "type": "dark",
+    "joke": "Un jour Nikola Tesla se convertissait à l'Islam.",
+    "answer": "Il a ensuite écrit le Coran alternatif."
+  },
+  {
+    "id": 2768,
+    "type": "limit",
+    "joke": "Connaissez-vous les soirées Bluetooth ?",
+    "answer": "Ces fameuses soirées où tout le monde sans fil."
+  },
+  {
+    "id": 2769,
+    "type": "limit",
+    "joke": "Connaissez-vous les soirées Bluetooth ?",
+    "answer": "Ces famuses soirées où tout le monde sans fil."
+  },
+  {
+    "id": 2770,
+    "type": "beauf",
+    "joke": "Arriver à un certain âge, lorsqu'un femme vous demande si vous en avez une petite ou une grosse, …",
+    "answer": "… elle parle de votre retraite."
+  },
+  {
+    "id": 2771,
+    "type": "dark",
+    "joke": "Mon humour est tellement noir...",
+    "answer": "... qu'il pourrait jouer dans l'équipe de France."
+  },
+  {
+    "id": 2772,
+    "type": "global",
+    "joke": "Fait attention Jean-Jacques ! Tu risques de te blesser avec ce marteau !",
+    "answer": "Ne t'inquiètes pas, ce n'est pas moi qui tient le clou."
+  },
+  {
+    "id": 2773,
+    "type": "dark",
+    "joke": "Pourquoi le prince Harry n’aime pas le rugby ?",
+    "answer": "Parce que le pilier a tué sa mère"
+  },
+  {
+    "id": 2774,
+    "type": "global",
+    "joke": "Il faut faire gaffe avec les mecs canons.",
+    "answer": "Ce sont souvent des boulets."
+  },
+  {
+    "id": 2775,
+    "type": "global",
+    "joke": "J'ai enfin réussi à faire une tarte.",
+    "answer": "Mon objectif est tatin."
+  },
+  {
+    "id": 2776,
+    "type": "global",
+    "joke": "Quelle est la chaîne TV préféré des chats et chiens ?",
+    "answer": "Canal Puces"
+  },
+  {
+    "id": 2777,
+    "type": "beauf",
+    "joke": "Quand un jeune couche avec une cougar...",
+    "answer": "Il est sous l'âgée."
+  },
+  {
+    "id": 2778,
+    "type": "dark",
+    "joke": "Arrêter les blagues sur les gros...",
+    "answer": "ça devient lourd."
+  },
+  {
+    "id": 2779,
+    "type": "beauf",
+    "joke": "Pourquoi les hommes ne respecte t'il pas la loi ?",
+    "answer": "Parce qu'elle n'est pas au masculin."
+  },
+  {
+    "id": 2780,
+    "type": "dark",
+    "joke": "Quelle est la différence entre un vieux et un lycéen ?",
+    "answer": "Les deux sont en phase terminale."
+  },
+  {
+    "id": 2781,
+    "type": "global",
+    "joke": "Quand un avocat n'est pas cru...",
+    "answer": "Est-ce qu'on peut dire que son client est cuit ?"
+  },
+  {
+    "id": 2782,
+    "type": "global",
+    "joke": "Un ouvrier à son collègue :  - Le patron, c'est comme les poils, j’en ais plein le cul",
+    "answer": "Le patron qui passait derrière au même moment rétorque :  - Les primes, c'est comme les couilles, c’est suspendu"
+  },
+  {
+    "id": 2783,
+    "type": "global",
+    "joke": "Mr. et Mme. Potenpoche ont une fille.  Comment s'appelle-t-elle ?",
+    "answer": "Jessica"
+  },
+  {
+    "id": 2784,
+    "type": "global",
+    "joke": "Quelle est la fée que les enfants détestent ?",
+    "answer": "La féé Tédevoir"
+  },
+  {
+    "id": 2785,
+    "type": "global",
+    "joke": "Comment appelle-t-on une personne douée en géographie au États-Unis ?",
+    "answer": "Un touriste."
+  },
+  {
+    "id": 2786,
+    "type": "dark",
+    "joke": "Quel est le biscuit préféré des terroristes ?",
+    "answer": "Le BN Laden."
+  },
+  {
+    "id": 2787,
+    "type": "dark",
+    "joke": "Quel est le type de jeu préféré des terroristes ?",
+    "answer": "Le tour par tour."
+  },
+  {
+    "id": 2788,
+    "type": "global",
+    "joke": "Savez-vous pourquoi les gens mangent une glace après une rupture ?",
+    "answer": "\"Car glace\" répare, \"Car glace\" remplace."
+  },
+  {
+    "id": 2789,
+    "type": "limit",
+    "joke": "Quel est le point commun entre la vaisselle et la branlette ?",
+    "answer": "Ça fait mal au bras, mais quand c'est fini ça fait du bien."
+  },
+  {
+    "id": 2790,
+    "type": "dark",
+    "joke": "Pourquoi les arabes ne peuvent-ils pas aller dans des restaurants à volonté ?",
+    "answer": "Pour ne pas qu'ils s'explosent le ventre..."
+  },
+  {
+    "id": 2791,
+    "type": "dark",
+    "joke": "Comment appelle-t-on les minorités sexuelles au Portugal ?",
+    "answer": "LGBTP."
+  },
+  {
+    "id": 2792,
+    "type": "dark",
+    "joke": "Quelle est la différence entre les Tours jumelles et la tour de Pise ?",
+    "answer": "La tour de Pise a de meilleurs réflexes."
+  },
+  {
+    "id": 2793,
+    "type": "dark",
+    "joke": "Quel est le point commun entre l'addiction aux réseaux sociaux et un prêtre ?",
+    "answer": "Les deux touchent surtout les jeunes."
+  },
+  {
+    "id": 2794,
+    "type": "dark",
+    "joke": "Pourquoi les arabes ne peuvent-ils pas aller dans des restaurants à volonté ?",
+    "answer": "Pour pas qu'ils s'explosent le ventre..."
+  },
+  {
+    "id": 2795,
+    "type": "dark",
+    "joke": "Qu'elle est la différence entre les Tours Jumelles et la tour de Pise ?",
+    "answer": "La tour de Pise a de meilleurs réflexes."
+  },
+  {
+    "id": 2796,
+    "type": "global",
+    "joke": "Que dit un serpent quand il demande l'heure à un autre serpent ?",
+    "answer": "Quelle heure reptile ?"
+  },
+  {
+    "id": 2797,
+    "type": "global",
+    "joke": "Que dit un serpent quand il demande l'heure à un autre serpent ?",
+    "answer": "Quelle heure reptille ?"
+  },
+  {
+    "id": 2798,
+    "type": "dev",
+    "joke": "Quels sont les seuls développeurs Web qui sont heureux d'avoir des bugs?",
+    "answer": "Les araignées."
+  },
+  {
+    "id": 2799,
+    "type": "global",
+    "joke": "On m'a raconté une blague sur l'essence...",
+    "answer": "et jerricané..."
+  },
+  {
+    "id": 2800,
+    "type": "limit",
+    "joke": "J'ai mis une SDF enceinte...",
+    "answer": "... comme ça elle a le ventre plein pendant 9 mois."
+  },
+  {
+    "id": 2801,
+    "type": "dark",
+    "joke": "Mon humour est tellement noir...",
+    "answer": "...que la police a failli lui tirer dessus."
+  },
+  {
+    "id": 2802,
+    "type": "limit",
+    "joke": "J'ai mis une SDF enceinte....",
+    "answer": "comme ça elle a le ventre plein pendant 9 mois"
+  },
+  {
+    "id": 2803,
+    "type": "dark",
+    "joke": "En Suède, ils ont du fer et ils ne savent pas quoi en foutre",
+    "answer": "Au Vatican, c'est l'inverse."
+  },
+  {
+    "id": 2804,
+    "type": "global",
+    "joke": "La vie mettra toujours des pierres sur ton chemin.",
+    "answer": "À toi de voir sur qui tu veux les lancer"
+  },
+  {
+    "id": 2805,
+    "type": "global",
+    "joke": "Le père de Chuck Norris s’appelle...",
+    "answer": "Chuck Norris Junior"
+  },
+  {
+    "id": 2806,
+    "type": "dark",
+    "joke": "L'humour c'est comme la couleur de peau....",
+    "answer": "... plus c'est sombre, moins les personnes aiment ça."
+  },
+  {
+    "id": 2807,
+    "type": "global",
+    "joke": "Comment appelle-t-on du ciment dans un bocal ?",
+    "answer": "De la confiture de mur !"
+  },
+  {
+    "id": 2808,
+    "type": "dark",
+    "joke": "Mon grand-père a dit juste avant de mourir.",
+    "answer": "Arrête de secouer l’échelle."
+  },
+  {
+    "id": 2809,
+    "type": "dark",
+    "joke": "Pourquoi le Père Noël est considéré comme le dieu des Juifs ?",
+    "answer": "Parce qu’il aurait survécu à la cheminée."
+  },
+  {
+    "id": 2810,
+    "type": "dark",
+    "joke": "J’ai demandé à un homme sans bras et sans jambes de rejoindre mon fan club.",
+    "answer": "De toute façon, il n’y avait pas assez de membres."
+  },
+  {
+    "id": 2811,
+    "type": "global",
+    "joke": "Pourquoi Maitre Gims aime son métier ?",
+    "answer": "Parce que ça paie comme jamais."
+  },
+  {
+    "id": 2812,
+    "type": "dark",
+    "joke": "Comment reconnaît-on un homme stérile ?",
+    "answer": "Il n’a ni queue, ni tête."
+  },
+  {
+    "id": 2813,
+    "type": "beauf",
+    "joke": "Pourquoi les Belges portent des capotes sur les oreilles ?",
+    "answer": "C’est pour ne pas entendre parler du sida."
+  },
+  {
+    "id": 2814,
+    "type": "dark",
+    "joke": "Qu'es ce que un arabe sans bras ?",
+    "answer": "Une personne de confiance."
+  },
+  {
+    "id": 2815,
+    "type": "dark",
+    "joke": "Quel est le point commun entre un enfant et un handicapé ?",
+    "answer": "Ils ont tous les deux un cerf-volant."
+  },
+  {
+    "id": 2816,
+    "type": "global",
+    "joke": "Toto, à quoi sert un fusil ? À fusilier !  À quoi sert une mitraillette ?  À mitrailler ! Et à quoi sert un tank ?",
+    "answer": "À tankuler !"
+  },
+  {
+    "id": 2817,
+    "type": "global",
+    "joke": "Vous savez comment appelle-t-on deux squelettes bavards ?",
+    "answer": "Des haut-parleurs"
+  },
+  {
+    "id": 2818,
+    "type": "limit",
+    "joke": "Quel est le point commun entre la vérité et la sodomie ?",
+    "answer": "Elles sont toutes les deux dures à encaisser."
+  },
+  {
+    "id": 2819,
+    "type": "dark",
+    "joke": "Quelle est la différence entre de l’eau et Pierre Palmade ?",
+    "answer": "L’eau est un excellent conducteur."
+  },
+  {
+    "id": 2820,
+    "type": "dark",
+    "joke": "Hier soir, j'ai joué avec ma copine, et je l'ai battue.",
+    "answer": "Elle n'avait qu'à pas gagner."
+  },
+  {
+    "id": 2821,
+    "type": "dark",
+    "joke": "Papa, est-ce que les Juifs vont au ciel après la mort ?",
+    "answer": "Seulement si il y a du vent, mon fils."
+  },
+  {
+    "id": 2822,
+    "type": "global",
+    "joke": "Que dit une ampoule LED quand elle est en danger ?",
+    "answer": "Elle dit à LED."
+  },
+  {
+    "id": 2823,
+    "type": "global",
+    "joke": "Pourquoi les belges ont ils toujours un verre d'eau plein et un verre d'eau vide sur leur table de chevet ?",
+    "answer": "Parce la nuit, des fois ils ont soif, et des fois pas."
+  },
+  {
+    "id": 2824,
+    "type": "global",
+    "joke": "Quelle est la pire combinaison de maladie ?",
+    "answer": "Alzheimer et la diarrhée. Tu cours, mais tu ne sais pas où."
+  },
+  {
+    "id": 2825,
+    "type": "dark",
+    "joke": "Quel est le point commun entre un noir et un vélo ?",
+    "answer": "Ils ont tous les 2 besoin d'une chaîne pour avancer."
+  },
+  {
+    "id": 2826,
+    "type": "global",
+    "joke": "Comment transformer une recette normale en une recette américaine ?",
+    "answer": "Remplacer l'eau par du Coca."
+  },
+  {
+    "id": 2827,
+    "type": "dark",
+    "joke": "Mon papi disait toujours \"L'école, c'est comme une cave à vin...\"",
+    "answer": "\"On sait jamais sur quel âge on va tomber…\""
+  },
+  {
+    "id": 2828,
+    "type": "global",
+    "joke": "Qui est le jedi le plus alcoolique ?",
+    "answer": "Obi-Wan Kenobeer"
+  },
+  {
+    "id": 2829,
+    "type": "global",
+    "joke": "Si une personne prend l'ascenceur au lieu des escaliers...",
+    "answer": "Est-ce qu'elle a tort ?"
+  },
+  {
+    "id": 2830,
+    "type": "global",
+    "joke": "Je viens de voir un musicien s'évanouir.",
+    "answer": "Il était La, au Sol sur le Do."
+  },
+  {
+    "id": 2831,
+    "type": "dark",
+    "joke": "Mon papi disait toujours \"L'école, c'est comme une cave à vin...\"",
+    "answer": "\"On sais jamais sur quel âge on vas tomber...\""
+  },
+  {
+    "id": 2832,
+    "type": "global",
+    "joke": "Quel est le fromage préféré des physiciens ?",
+    "answer": "La tomme."
+  },
+  {
+    "id": 2833,
+    "type": "dark",
+    "joke": "Tu sais ce qu'un noir avec un balai dans le cul ?",
+    "answer": "Un magnum"
+  },
+  {
+    "id": 2834,
+    "type": "global",
+    "joke": "Qu’est-ce qui fait vroum vroum sous la terre ?",
+    "answer": "Une taupe en scooter."
+  },
+  {
+    "id": 2835,
+    "type": "dark",
+    "joke": "Avant j'étais raciste, mais j'ai perdu mon rasime.",
+    "answer": "Un arabe me l'a volé."
+  },
+  {
+    "id": 2836,
+    "type": "limit",
+    "joke": "Quel est le point commun entre la vaisselle et la branlette ?",
+    "answer": "Ça fait mal au bras, mais quand c'est finis ça fait du bien."
+  },
+  {
+    "id": 2837,
+    "type": "limit",
+    "joke": "Le sexe, c'est un peu comme les équations.",
+    "answer": "A partir de 3 inconnues ça devient intéressant."
   }
 ]
