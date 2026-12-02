@@ -38,5 +38,5 @@ export type RegenerateRequest = FastifyRequest<{
 }>;
 
 export type SearchRequest = FastifyRequest<{
-  Querystring: { query: string[]; disallow?: string[] };
+  Querystring: { query: string | string[]; disallow?: string[] };
 }>;
