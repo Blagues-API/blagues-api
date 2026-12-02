@@ -1,7 +1,6 @@
 import { constants as fsConstants, promises as fs } from 'node:fs';
 import { type Correction, type Joke, type ProposalSuggestion } from './typings';
 import path from 'node:path';
-import prisma from './prisma';
 
 import { AsyncQueue } from '@sapphire/async-queue';
 
@@ -72,19 +71,10 @@ class JokesLoader {
 
       const rawData = await fs.readFile(jokesPath, 'utf8');
       const jokes = (rawData.length > 0 ? JSON.parse(rawData) : []) as Joke[];
-      const jokeToDelete = jokes.find((j) => j.id === joke.id)!;
-      if (!jokeToDelete) return { success: false, error: `La blague n'a pas été trouvée.` };
-
-      const deleteIndex = jokes.indexOf(jokeToDelete);
+      const deleteIndex = jokes.findIndex((j) => j.id === joke.id);
       if (deleteIndex === -1) return { success: false, error: `La blague n'a pas été trouvée.` };
 
-      const [lastJoke] = jokes.splice(-1, 1);
-      jokes[deleteIndex] = { ...lastJoke, id: deleteIndex };
-
-      await prisma.proposal.update({
-        where: { joke_id: jokes.at(-1)!.id },
-        data: { joke_id: jokeToDelete.id },
-      });
+      jokes.splice(deleteIndex, 1);
 
       this.list = jokes;
       this.count = jokes.length;
