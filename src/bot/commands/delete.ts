@@ -111,7 +111,7 @@ export default class DeleteCommand extends Command {
         ),
       );
 
-    await prisma.proposal.delete({
+    await prisma.proposal.deleteMany({
       where: { joke_id: joke.id },
     });
 
