@@ -85,13 +85,14 @@ export default async function jokesRoute(fastify: FastifyInstance): Promise<void
       if (!req.query.query) {
         return res.status(400).send(BadRequest);
       }
-      if (typeof req.query.query === 'object' && req.query.query.length > 3) {
+      const keywords = Array.isArray(req.query.query) ? req.query.query : [req.query.query];
+      if (keywords.length > 3) {
         return res.status(400).send(SearchTooManyKeywords);
       }
-      if (req.query.query.some((keyword) => keyword.length > 64)) {
+      if (keywords.some((keyword) => keyword.length > 64)) {
         return res.status(400).send(SearchRequestKeywordTooLong);
       }
-      const joke = jokesByKeywords(req.query.query, req.query.disallow);
+      const joke = jokesByKeywords(keywords, req.query.disallow);
       if (!joke) {
         return res.status(404).send(JokeNotFound);
       }
