@@ -31,8 +31,8 @@
   "devDependencies": {
     "@commitlint/cli": "^17.8.1",
     "@commitlint/config-conventional": "^17.8.1",
-    "@eslint/js": "^9.15.0",
-    "@stylistic/eslint-plugin": "^2.10.1",
+    "@eslint/js": "^9.39.5",
+    "@stylistic/eslint-plugin": "^2.13.0",
     "@types/common-tags": "^1.8.1",
     "@types/diff": "^5.0.3",
     "@types/eslint__js": "^8.42.3",
@@ -42,14 +42,14 @@
     "@types/node-schedule": "^2.1.0",
     "@types/require-all": "^3.0.3",
     "@types/string-similarity": "^4.0.0",
-    "eslint": "^9.15.0",
-    "eslint-plugin-n": "^17.14.0",
+    "eslint": "^9.39.5",
+    "eslint-plugin-n": "^17.24.0",
     "eslint-plugin-unicorn": "^56.0.1",
     "husky": "^8.0.3",
     "lint-staged": "^13.3.0",
     "tsc-watch": "^6.2.0",
     "typescript": "5.7.3",
-    "typescript-eslint": "^8.14.0"
+    "typescript-eslint": "^8.74.0"
   },
   "dependencies": {
     "@fastify/cors": "^8.3.0",
