@@ -1,7 +1,7 @@
 import { type ApplicationCommandData, type ButtonInteraction, channelMention, type Client, type CommandInteraction } from 'discord.js';
 import type Command from './command';
 
-import { commandsChannelId, correctionsChannelId, guildId, suggestionsChannelId } from '../constants';
+import { correctionsChannelId, guildId, suggestionsChannelId } from '../constants';
 import { interactionInfo } from '../utils';
 
 import requireAll from 'require-all';
@@ -32,29 +32,15 @@ export default class Dispatcher {
       return;
     }
 
-    if (command.channels && !command.channels.includes(interaction.channelId)) {
-      switch (command.channels) {
-        case [commandsChannelId]: {
-          {
-            await interaction.reply(
-              interactionInfo(`Préférez utiliser cette commande dans le salon ${channelMention(commandsChannelId)}.`),
-            );
-          }
-          break;
-        }
-        case [suggestionsChannelId, correctionsChannelId]: {
-          {
-            await interaction.reply(
-              interactionInfo(
-                `Vous ne pouvez pas approuver une suggestion ou une correction en dehors des salons ${channelMention(
-                  suggestionsChannelId,
-                )} et ${channelMention(correctionsChannelId)}.`,
-              ),
-            );
-          }
-          break;
-        }
-      }
+    if (command.channels?.includes(suggestionsChannelId) && !command.channels.includes(interaction.channelId)) {
+      await interaction.reply(
+        interactionInfo(
+          `Vous ne pouvez pas approuver une suggestion ou une correction en dehors des salons ${channelMention(
+            suggestionsChannelId,
+          )} et ${channelMention(correctionsChannelId)}.`,
+        ),
+      );
+      return;
     }
 
     try {
