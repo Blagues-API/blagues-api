@@ -1,22 +1,26 @@
 import dayjs from 'dayjs';
-import { Snowflake } from 'discord-api-types/v9';
+import { type Snowflake } from 'discord-api-types/v9';
 import jwt from 'jsonwebtoken';
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function random<Type = any>(items: Type[]): Type {
   return items[Math.floor(Math.random() * items.length)];
 }
 
-export const generateAPIToken = (userId: Snowflake, key: string, limit: number): string =>
-  jwt.sign(
+export const generateAPIToken = (userId: Snowflake, key: string, limit: number): string => {
+  const secret = process.env.JWT_TOKEN;
+  if (!secret) {
+    throw new Error('JWT_TOKEN environment variable is required');
+  }
+  return jwt.sign(
     {
       user_id: userId,
       limit,
       key,
-      created_at: dayjs().format()
+      created_at: dayjs().format(),
     },
-    process.env.JWT_TOKEN!
+    secret,
   );
+};
 
 export const generateKey = () => {
   let result = '';

@@ -9114,7 +9114,7 @@
     "answer": "La mer Méditerranée"
   },
   {
-    "id": 1520,
+    "id": 1535,
     "type": "global",
     "joke": "Les Chinois en Chine, les Japonais au Japon et...",
     "answer": "les mandarins dans la mandarine"
@@ -11494,12 +11494,6 @@
     "type": "dev",
     "joke": "De nos jours, le zip...",
     "answer": "... ça devient rar."
-  },
-  {
-    "id": 1933,
-    "type": "dev",
-    "joke": "De nos jours, le zip...",
-    "answer": "... ça devient rar..."
   },
   {
     "id": 1934,

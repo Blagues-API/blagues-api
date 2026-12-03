@@ -2,46 +2,44 @@ import {
   ActivityType,
   Client,
   GatewayIntentBits,
-  GuildTextBasedChannel,
-  Interaction,
+  type GuildTextBasedChannel,
+  type Interaction,
   InteractionType,
-  Message,
-  MessageReaction,
-  PartialMessage,
-  PartialMessageReaction,
+  type Message,
+  type MessageReaction,
+  type PartialMessage,
+  type PartialMessageReaction,
   Partials,
-  PartialUser,
-  User
+  type PartialUser,
+  type User,
 } from 'discord.js';
 import Jokes from '../jokes';
 import prisma from '../prisma';
 import { correctionsChannelId, suggestionsChannelId } from './constants';
 import Dispatcher from './lib/dispatcher';
-import { AutoPublish, Summary, Stickys, Votes } from './modules';
+import { Summary, Stickys, Votes } from './modules';
 
 export default class Bot extends Client {
   public dispatcher: Dispatcher;
   public stickys: Stickys;
   public summary: Summary;
   public votes: Votes;
-  public autoPublish: AutoPublish;
 
   constructor() {
     super({
       partials: [Partials.Reaction],
       intents:
-        GatewayIntentBits.Guilds |
-        GatewayIntentBits.GuildMembers |
-        GatewayIntentBits.GuildMessages |
-        GatewayIntentBits.MessageContent |
-        GatewayIntentBits.GuildMessageReactions
+        GatewayIntentBits.Guilds
+        | GatewayIntentBits.GuildMembers
+        | GatewayIntentBits.GuildMessages
+        | GatewayIntentBits.MessageContent
+        | GatewayIntentBits.GuildMessageReactions,
     });
 
     this.dispatcher = new Dispatcher(this);
     this.stickys = new Stickys(this);
     this.summary = new Summary(this);
     this.votes = new Votes(this);
-    this.autoPublish = new AutoPublish(this);
 
     this.once('ready', this.onReady.bind(this));
   }
@@ -80,7 +78,7 @@ export default class Bot extends Client {
     if (!message.inGuild()) return;
     if (!(message.channelId in this.stickys.messages)) return;
     if (message.author.id != this.user!.id) {
-      message.deletable && (await message.delete());
+      if (message.deletable) await message.delete();
       return;
     }
     return this.stickys.run(message);
@@ -95,25 +93,25 @@ export default class Bot extends Client {
     const proposal = await prisma.proposal.findUnique({
       where: { message_id: message.id },
       include: {
-        corrections: suggestionsChannelId === message.channelId
-      }
+        corrections: suggestionsChannelId === message.channelId,
+      },
     });
 
     if (!proposal) return;
 
     await prisma.proposal.delete({
       where: {
-        id: proposal.id
-      }
+        id: proposal.id,
+      },
     });
 
     if (proposal.corrections?.length) {
       const correctionsChannel = message.guild.channels.resolve(correctionsChannelId) as GuildTextBasedChannel;
       for (const correction of proposal.corrections) {
-        try {
-          const fetchedMessage = await correctionsChannel.messages.fetch(correction.message_id!);
-          if (fetchedMessage.deletable) await fetchedMessage.delete();
-        } catch {}
+        if (!correction.message_id) continue;
+
+        const fetchedMessage = await correctionsChannel.messages.fetch(correction.message_id).catch(() => null);
+        if (fetchedMessage?.deletable) await fetchedMessage.delete().catch(() => null);
       }
     }
   }
@@ -131,7 +129,7 @@ export default class Bot extends Client {
 
   refreshStatus() {
     this.user!.setActivity(`les ${Jokes.count} blagues`, {
-      type: ActivityType.Watching
+      type: ActivityType.Watching,
     });
   }
 
@@ -140,7 +138,7 @@ export default class Bot extends Client {
       return console.log('Bot service désactivé');
     }
     if (!process.env.BOT_TOKEN) {
-      return console.log("Bot non lancé car aucun token n'a été défini");
+      return console.log('Bot non lancé car aucun token n\'a été défini');
     }
 
     await this.login(process.env.BOT_TOKEN);
@@ -153,7 +151,6 @@ declare module 'discord.js' {
     stickys: Stickys;
     summary: Summary;
     votes: Votes;
-    autoPublish: AutoPublish;
 
     refreshStatus(): void;
   }

@@ -16,51 +16,49 @@
     "dev:down": "docker compose -p blagues_api_dev -f ./docker-compose.dev.yml down",
     "dev:shell:api": "docker exec -it blagues_api_dev bash",
     "dev:shell:website": "docker exec -it blagues_api_dev.fr bash",
-    "postinstall": "husky install",
-    "lint": "eslint --ext .ts,.js ./src",
+    "prepare": "husky install",
+    "lint": "eslint ./src",
+    "lint:fix": "eslint ./src --fix",
     "dev:migrate": "docker exec -it blagues_api_dev npx prisma migrate dev",
     "dev:generate": "docker exec -it blagues_api_dev npx prisma generate",
     "db:migrate": "docker exec -it blagues_api npx prisma migrate deploy",
-    "db:generate": "docker exec -it blagues_api npx prisma generate"
+    "db:generate": "docker exec -it blagues_api npx prisma generate",
+    "typecheck": "tsc --noEmit"
   },
   "lint-staged": {
-    "*.{ts}": "eslint"
+    "*.ts": "eslint"
   },
   "devDependencies": {
     "@commitlint/cli": "^17.8.1",
     "@commitlint/config-conventional": "^17.8.1",
+    "@eslint/js": "^9.15.0",
+    "@stylistic/eslint-plugin": "^2.10.1",
     "@types/common-tags": "^1.8.1",
     "@types/diff": "^5.0.3",
+    "@types/eslint__js": "^8.42.3",
     "@types/jsonwebtoken": "^9.0.2",
     "@types/lodash": "^4.14.195",
     "@types/node": "^20.16.11",
     "@types/node-schedule": "^2.1.0",
     "@types/require-all": "^3.0.3",
-    "@types/sharp": "^0.31.1",
-    "@types/source-map-support": "^0.5.6",
     "@types/string-similarity": "^4.0.0",
-    "@typescript-eslint/eslint-plugin": "^5.62.0",
-    "@typescript-eslint/parser": "^5.62.0",
-    "eslint": "^8.57.1",
-    "eslint-config-prettier": "^8.10.0",
-    "eslint-plugin-prettier": "^4.2.1",
+    "eslint": "^9.15.0",
+    "eslint-plugin-n": "^17.14.0",
+    "eslint-plugin-unicorn": "^56.0.1",
     "husky": "^8.0.3",
     "lint-staged": "^13.3.0",
-    "prettier": "^2.8.8",
-    "prisma": "4.16.2",
-    "tsc-watch": "^6.0.4",
-    "typescript": "^5.6.3"
+    "tsc-watch": "^6.2.0",
+    "typescript": "5.7.3",
+    "typescript-eslint": "^8.14.0"
   },
   "dependencies": {
     "@fastify/cors": "^8.3.0",
     "@fastify/formbody": "^7.4.0",
-    "@octokit/rest": "^19.0.11",
     "@prisma/client": "^4.16.2",
     "@sapphire/async-queue": "^1.5.0",
     "@sentry/integrations": "^7.54.0",
     "@sentry/node": "^7.54.0",
     "@sentry/tracing": "^7.54.0",
-    "babel-plugin-prismjs": "^2.1.0",
     "common-tags": "^1.8.2",
     "dayjs": "^1.11.8",
     "diff": "^5.1.0",
@@ -73,7 +71,7 @@
     "jsonwebtoken": "^9.0.0",
     "lodash": "^4.17.21",
     "node-schedule": "^2.1.1",
-    "prismjs": "^1.29.0",
+    "prisma": "4.16.2",
     "require-all": "^3.0.0",
     "sharp": "^0.32.1",
     "string-similarity": "^4.0.4"
@@ -85,5 +83,9 @@
   "homepage": "https://www.blagues-api.fr",
   "bugs": {
     "url": "https://github.com/Blagues-API/blagues-api/issues"
+  },
+  "packageManager": "pnpm@9.15.5",
+  "engines": {
+    "node": ">=22.0.0"
   }
 }

@@ -1,5 +1,5 @@
 import { Colors } from '../constants';
-import { APIEmbed, bold, InteractionReplyOptions, BaseMessageOptions } from 'discord.js';
+import { type APIEmbed, bold, type InteractionReplyOptions, type BaseMessageOptions } from 'discord.js';
 import { stripIndents } from 'common-tags';
 
 type UniversalMessageOptions = Omit<BaseMessageOptions, 'flags'>;
@@ -8,7 +8,7 @@ type UniversalInteractionOptions = Omit<InteractionReplyOptions, 'flags'>;
 export function validate(message: string): APIEmbed {
   return {
     description: `✅ ${message}`,
-    color: Colors.SUCCESS
+    color: Colors.SUCCESS,
   };
 }
 
@@ -16,7 +16,7 @@ export function messageValidate(message: string): UniversalMessageOptions {
   return {
     content: '',
     embeds: [validate(message)],
-    components: []
+    components: [],
   };
 }
 
@@ -25,14 +25,14 @@ export function interactionValidate(message: string, ephemeral = true): Universa
     content: '',
     embeds: [validate(message)],
     components: [],
-    ephemeral
+    ephemeral,
   };
 }
 
 export function info(message: string): APIEmbed {
   return {
     description: `💡 ${message}`,
-    color: Colors.INFO
+    color: Colors.INFO,
   };
 }
 
@@ -40,7 +40,7 @@ export function messageInfo(message: string): UniversalMessageOptions {
   return {
     content: '',
     embeds: [info(message)],
-    components: []
+    components: [],
   };
 }
 
@@ -49,14 +49,14 @@ export function interactionInfo(message: string, ephemeral = true): UniversalInt
     content: '',
     embeds: [info(message)],
     components: [],
-    ephemeral
+    ephemeral,
   };
 }
 
 export function problem(message: string): APIEmbed {
   return {
     description: `❌ ${message}`,
-    color: Colors.DANGER
+    color: Colors.DANGER,
   };
 }
 
@@ -64,7 +64,7 @@ export function messageProblem(message: string): UniversalMessageOptions {
   return {
     content: '',
     embeds: [problem(message)],
-    components: []
+    components: [],
   };
 }
 
@@ -73,16 +73,16 @@ export function interactionProblem(message: string, ephemeral = true): Universal
     content: '',
     embeds: [problem(message)],
     components: [],
-    ephemeral
+    ephemeral,
   };
 }
 
-export function buildJokeDisplay(type: string, joke: string, answer: string, godfathers?: string): string {
+export function buildJokeDisplay(type: string, joke: string, answer: string, godfathers = ''): string {
   return stripIndents`
       > ${bold('Type :')} ${type}
       > ${bold('Blague :')} ${joke}
       > ${bold('Réponse :')} ${answer}
 
-      ${godfathers ? godfathers : ''}
+      ${godfathers}
     `;
 }

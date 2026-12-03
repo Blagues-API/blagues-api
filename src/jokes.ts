@@ -1,6 +1,6 @@
-import { constants as fsConstants, promises as fs } from 'fs';
-import { Correction, Joke, Suggestion } from './typings';
-import path from 'path';
+import { constants as fsConstants, promises as fs } from 'node:fs';
+import { type Correction, type Joke, type ProposalSuggestion } from './typings';
+import path from 'node:path';
 import prisma from './prisma';
 
 import { AsyncQueue } from '@sapphire/async-queue';
@@ -17,13 +17,13 @@ class JokesLoader {
 
     this.loader = new AsyncQueue();
 
-    this.init();
+    void this.init();
   }
 
   public async mergeJoke(
-    proposal: Correction | Suggestion
+    proposal: Correction | (ProposalSuggestion & { type: 'SUGGESTION' }),
   ): Promise<{ success: boolean; joke_id?: number; error?: string }> {
-    const jokesPath = path.join(__dirname, '../blagues.json');
+    const jokesPath = path.join(__dirname, '../data/blagues.json');
     const req = await this.checkAccess(jokesPath);
 
     if (!req.success) return req;
@@ -31,19 +31,19 @@ class JokesLoader {
     try {
       await this.loader.wait();
 
-      const rawData = await fs.readFile(jokesPath, 'utf-8');
-      const jokes = (rawData.length ? JSON.parse(rawData) : []) as Joke[];
+      const rawData = await fs.readFile(jokesPath, 'utf8');
+      const jokes = (rawData.length > 0 ? JSON.parse(rawData) : []) as Joke[];
 
-      const index =
-        proposal.type === 'CORRECTION'
+      const index
+        = proposal.type === 'CORRECTION'
           ? jokes.findIndex((joke) => joke.id === proposal.suggestion.joke_id!)
           : jokes.length;
-      const joke_id = proposal.type === 'CORRECTION' ? proposal.suggestion.joke_id! : jokes[jokes.length - 1].id + 1;
+      const joke_id = proposal.type === 'CORRECTION' ? proposal.suggestion.joke_id! : (jokes.at(-1)?.id ?? 0) + 1;
       const joke = {
         id: joke_id,
         type: proposal.joke_type,
         joke: proposal.joke_question,
-        answer: proposal.joke_answer
+        answer: proposal.joke_answer,
       } as Joke;
       jokes.splice(index, proposal.type === 'CORRECTION' ? 1 : 0, joke);
 
@@ -62,7 +62,7 @@ class JokesLoader {
   }
 
   public async deleteJoke(joke: Joke): Promise<{ success: boolean; joke_id?: number; error?: string }> {
-    const jokesPath = path.join(__dirname, '../blagues.json');
+    const jokesPath = path.join(__dirname, '../data/blagues.json');
     const req = await this.checkAccess(jokesPath);
 
     if (!req.success) return req;
@@ -70,8 +70,8 @@ class JokesLoader {
     try {
       await this.loader.wait();
 
-      const rawData = await fs.readFile(jokesPath, 'utf-8');
-      const jokes = (rawData.length ? JSON.parse(rawData) : []) as Joke[];
+      const rawData = await fs.readFile(jokesPath, 'utf8');
+      const jokes = (rawData.length > 0 ? JSON.parse(rawData) : []) as Joke[];
       const jokeToDelete = jokes.find((j) => j.id === joke.id)!;
       if (!jokeToDelete) return { success: false, error: `La blague n'a pas été trouvée.` };
 
@@ -83,7 +83,7 @@ class JokesLoader {
 
       await prisma.proposal.update({
         where: { joke_id: jokes.at(-1)!.id },
-        data: { joke_id: jokeToDelete.id }
+        data: { joke_id: jokeToDelete.id },
       });
 
       this.list = jokes;
@@ -101,15 +101,19 @@ class JokesLoader {
   }
 
   private async init() {
-    const jokesPath = path.join(__dirname, '../blagues.json');
-    const req = await this.checkAccess(jokesPath);
+    try {
+      const jokesPath = path.join(__dirname, '../data/blagues.json');
+      const req = await this.checkAccess(jokesPath);
 
-    if (!req.success) return req;
+      if (!req.success) return req;
 
-    const rawData = await fs.readFile(jokesPath, 'utf-8');
-    const jokes = (rawData.length ? JSON.parse(rawData) : []) as Joke[];
-    this.list = jokes;
-    this.count = jokes.length;
+      const rawData = await fs.readFile(jokesPath, 'utf8');
+      const jokes = (rawData.length > 0 ? JSON.parse(rawData) : []) as Joke[];
+      this.list = jokes;
+      this.count = jokes.length;
+    } catch (error) {
+      console.error(error);
+    }
   }
 
   private async checkAccess(path: string) {

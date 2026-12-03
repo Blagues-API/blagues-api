@@ -1,15 +1,15 @@
 import { ProposalType } from '@prisma/client';
 import {
-  APIEmbed,
+  type APIEmbed,
   ApplicationCommandType,
   hyperlink,
-  Message,
-  MessageContextMenuCommandInteraction,
+  type Message,
+  type MessageContextMenuCommandInteraction,
   messageLink,
   roleMention,
-  TextChannel
+  type TextChannel,
 } from 'discord.js';
-import { Proposals, ProposalSuggestion } from '../../typings';
+import { type Proposals, type ProposalSuggestion } from '../../typings';
 import prisma from '../../prisma';
 import {
   Colors,
@@ -19,7 +19,7 @@ import {
   logsChannelId,
   neededCorrectionsApprovals,
   neededSuggestionsApprovals,
-  suggestionsChannelId
+  suggestionsChannelId,
 } from '../constants';
 import Command from '../lib/command';
 import {
@@ -29,7 +29,7 @@ import {
   interactionValidate,
   isEmbedable,
   isGodfather,
-  updateProposalEmbed
+  updateProposalEmbed,
 } from '../utils';
 
 export default class DisapproveCommand extends Command {
@@ -37,15 +37,15 @@ export default class DisapproveCommand extends Command {
     super({
       name: 'Disapprove',
       nameLocalizations: {
-        fr: 'Désapprouver'
+        fr: 'Désapprouver',
       },
       type: ApplicationCommandType.Message,
-      channels: [suggestionsChannelId, correctionsChannelId]
+      channels: [suggestionsChannelId, correctionsChannelId],
     });
   }
 
   async run(interaction: MessageContextMenuCommandInteraction<'cached'>) {
-    const channel = (interaction.channel as TextChannel)!;
+    const channel = interaction.channel as TextChannel;
     const isSuggestionChannel = channel.id === suggestionsChannelId;
     const message = await channel.messages.fetch(interaction.targetId);
 
@@ -54,8 +54,8 @@ export default class DisapproveCommand extends Command {
         interactionProblem(
           `Vous ne pouvez pas désapprouver une ${
             isSuggestionChannel ? 'suggestion' : 'correction'
-          } qui n'est pas gérée par ${interaction.client.user}.`
-        )
+          } qui n'est pas gérée par ${interaction.client.user.toString()}.`,
+        ),
       );
     }
 
@@ -64,14 +64,14 @@ export default class DisapproveCommand extends Command {
         interactionProblem(
           `Seul un ${roleMention(godfatherRoleId)} peut désapprouver une ${
             isSuggestionChannel ? 'suggestion' : 'correction'
-          }.`
-        )
+          }.`,
+        ),
       );
     }
 
     const proposal = (await prisma.proposal.findUnique({
       where: {
-        message_id: message.id
+        message_id: message.id,
       },
       include: {
         suggestion: {
@@ -79,36 +79,36 @@ export default class DisapproveCommand extends Command {
             corrections: {
               take: 1,
               orderBy: {
-                created_at: 'desc'
+                created_at: 'desc',
               },
               where: {
                 merged: false,
                 refused: false,
-                stale: false
-              }
+                stale: false,
+              },
             },
             disapprovals: true,
-            approvals: true
-          }
+            approvals: true,
+          },
         },
         corrections: {
           take: 1,
           orderBy: {
-            created_at: 'desc'
+            created_at: 'desc',
           },
           where: {
             merged: false,
             refused: false,
-            stale: false
+            stale: false,
           },
           include: {
             disapprovals: true,
-            approvals: true
-          }
+            approvals: true,
+          },
         },
         disapprovals: true,
-        approvals: true
-      }
+        approvals: true,
+      },
     })) as Proposals | null;
 
     if (!proposal) {
@@ -119,8 +119,8 @@ export default class DisapproveCommand extends Command {
     if (!oldEmbed) {
       await prisma.proposal.delete({
         where: {
-          id: proposal.id
-        }
+          id: proposal.id,
+        },
       });
       return interaction.reply(interactionProblem('Le message est invalide.'));
     }
@@ -135,7 +135,7 @@ export default class DisapproveCommand extends Command {
       const correction = proposal.corrections[0];
       if (correction) {
         const beenDisapproved = correction.disapprovals.some(
-          (disapproval) => disapproval.user_id === interaction.user.id
+          (disapproval) => disapproval.user_id === interaction.user.id,
         );
         if (!beenDisapproved) {
           const correctionLink = messageLink(correctionsChannelId, correction.message_id!, interaction.guild.id);
@@ -144,9 +144,9 @@ export default class DisapproveCommand extends Command {
             interactionInfo(
               `Il semblerait qu'une ${hyperlink(
                 'correction aie été proposée',
-                correctionLink
-              )}, veuillez la désapprouver avant la désapprobation de ${hyperlink('cette suggestion', suggestionLink)}.`
-            )
+                correctionLink,
+              )}, veuillez la désapprouver avant la désapprobation de ${hyperlink('cette suggestion', suggestionLink)}.`,
+            ),
           );
         }
       }
@@ -158,22 +158,22 @@ export default class DisapproveCommand extends Command {
           interactionInfo(`
             Il semblerait qu'une ${hyperlink(
               'correction aie été ajoutée',
-              correctionLink
-            )} par dessus rendant celle ci obsolète, veuillez désapprouver la dernière version de la correction.`)
+              correctionLink,
+            )} par dessus rendant celle ci obsolète, veuillez désapprouver la dernière version de la correction.`),
         );
       }
     }
     const disapprovalIndex = proposal.disapprovals.findIndex(
-      (disapproval) => disapproval.user_id === interaction.user.id
+      (disapproval) => disapproval.user_id === interaction.user.id,
     );
     if (disapprovalIndex !== -1) {
       await prisma.disapproval.delete({
         where: {
           proposal_id_user_id: {
             proposal_id: proposal.id,
-            user_id: interaction.user.id
-          }
-        }
+            user_id: interaction.user.id,
+          },
+        },
       });
 
       proposal.disapprovals.splice(disapprovalIndex, 1);
@@ -182,10 +182,10 @@ export default class DisapproveCommand extends Command {
 
       await message.edit({ embeds: [embed] });
 
-      interaction.client.summary.askReload();
+      void interaction.client.summary.askReload();
 
       return interaction.reply(
-        interactionInfo(`Votre ${hyperlink('désapprobation', message.url)} a bien été retirée.`)
+        interactionInfo(`Votre ${hyperlink('désapprobation', message.url)} a bien été retirée.`),
       );
     }
 
@@ -195,9 +195,9 @@ export default class DisapproveCommand extends Command {
         where: {
           proposal_id_user_id: {
             proposal_id: proposal.id,
-            user_id: interaction.user.id
-          }
-        }
+            user_id: interaction.user.id,
+          },
+        },
       });
 
       proposal.approvals.splice(approvalIndex, 1);
@@ -207,9 +207,9 @@ export default class DisapproveCommand extends Command {
       await prisma.disapproval.create({
         data: {
           proposal_id: proposal.id,
-          user_id: interaction.user.id
-        }
-      })
+          user_id: interaction.user.id,
+        },
+      }),
     );
 
     const neededApprovalsCount = isSuggestion ? neededSuggestionsApprovals : neededCorrectionsApprovals;
@@ -219,17 +219,17 @@ export default class DisapproveCommand extends Command {
       const correctionLink = messageLink(
         correctionsChannelId,
         proposal.corrections[0].message_id!,
-        interaction.guild.id
+        interaction.guild.id,
       );
       return interaction.reply(
         interactionInfo(`
           Le nombre de désapprobations requises pour le refus de ${hyperlink(
             'cette suggestion',
-            suggestionLink
+            suggestionLink,
           )} a déjà été atteint, seule ${hyperlink(
-          'cette correction',
-          correctionLink
-        )} nécessite encore des désapprobations.`)
+            'cette correction',
+            correctionLink,
+          )} nécessite encore des désapprobations.`),
       );
     }
 
@@ -241,13 +241,13 @@ export default class DisapproveCommand extends Command {
       await message.edit({ embeds: [embed] });
 
       return interaction.reply(
-        interactionValidate(`Votre ${hyperlink('désapprobation', message.url)} a été prise en compte !`)
+        interactionValidate(`Votre ${hyperlink('désapprobation', message.url)} a été prise en compte !`),
       );
     }
 
     await this.disapprove(interaction, proposal, message, embed);
 
-    interaction.client.summary.askReload();
+    void interaction.client.summary.askReload();
   }
 
   async disapprove(
@@ -255,14 +255,14 @@ export default class DisapproveCommand extends Command {
     proposal: Proposals | ProposalSuggestion,
     message: Message,
     embed: APIEmbed,
-    automerge = false
+    automerge = false,
   ) {
     const logsChannel = interaction.client.channels.cache.get(logsChannelId) as TextChannel;
     const isSuggestion = proposal.type === ProposalType.SUGGESTION;
 
     await prisma.proposal.update({
       data: { refused: true },
-      where: { id: proposal.id }
+      where: { id: proposal.id },
     });
 
     embed.color = Colors.REFUSED;
@@ -270,7 +270,7 @@ export default class DisapproveCommand extends Command {
     if (isEmbedable(logsChannel)) {
       await logsChannel.send({
         content: `${isSuggestion ? 'Suggestion' : 'Correction'} refusée`,
-        embeds: [embed]
+        embeds: [embed],
       });
     }
 
@@ -282,7 +282,7 @@ export default class DisapproveCommand extends Command {
     }
 
     embed.footer = {
-      text: `${isSuggestion ? 'Suggestion' : 'Correction'} refusée`
+      text: `${isSuggestion ? 'Suggestion' : 'Correction'} refusée`,
     };
 
     const jokeMessage = await message.edit({ embeds: [embed] });
@@ -308,7 +308,7 @@ export default class DisapproveCommand extends Command {
             proposal.suggestion,
             suggestionMessage,
             suggestionMessage.embeds[0].toJSON(),
-            true
+            true,
           );
         }
       }
@@ -319,9 +319,9 @@ export default class DisapproveCommand extends Command {
         interactionValidate(
           `La ${hyperlink(
             'suggestion',
-            message.url
-          )} a bien été automatiquement désapprouvée suite à la désapprobation manquante sur la correction !`
-        )
+            message.url,
+          )} a bien été automatiquement désapprouvée suite à la désapprobation manquante sur la correction !`,
+        ),
       );
       return;
     }
@@ -330,8 +330,8 @@ export default class DisapproveCommand extends Command {
 
     await interaction.reply(
       interactionValidate(
-        `La ${hyperlink(isSuggestion ? 'suggestion' : 'correction', message.url)} a bien été refusée !`
-      )
+        `La ${hyperlink(isSuggestion ? 'suggestion' : 'correction', message.url)} a bien été refusée !`,
+      ),
     );
   }
 }

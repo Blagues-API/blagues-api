@@ -1,14 +1,14 @@
 import Command from '../lib/command';
 import {
-  APIEmbed,
+  type APIEmbed,
   ApplicationCommandOptionType,
   ApplicationCommandType,
   bold,
   ButtonStyle,
-  ChatInputCommandInteraction,
+  type ChatInputCommandInteraction,
   codeBlock,
   ComponentType,
-  TextChannel
+  type TextChannel,
 } from 'discord.js';
 import { buildJokeDisplay, interactionProblem, interactionValidate, isEmbedable, waitForInteraction } from '../utils';
 import { CategoriesRefs } from '../../typings';
@@ -31,25 +31,29 @@ export default class DeleteCommand extends Command {
           name: 'query',
           nameLocalizations: { fr: 'recherche' },
           description: 'ID ou question de la blague',
-          required: true
-        }
-      ]
+          required: true,
+        },
+      ],
     });
   }
 
   async run(interaction: ChatInputCommandInteraction<'cached'>) {
     const query = interaction.options.getString('query', true);
-    const joke = isNaN(Number(query)) ? jokeByQuestion(query)! : jokeById(Number(query))!;
+    const joke = Number.isNaN(Number(query)) ? jokeByQuestion(query) : jokeById(Number(query));
+
+    if (!joke) {
+      return interaction.reply(interactionProblem('Blague introuvable.'));
+    }
 
     const embed: APIEmbed = {
       author: {
         icon_url: interaction.user.displayAvatarURL({
-          size: 32
+          size: 32,
         }),
-        name: interaction.user.tag
+        name: interaction.user.tag,
       },
       description: buildJokeDisplay(CategoriesRefs[joke.type], joke.joke, joke.answer),
-      color: Colors.PROPOSED
+      color: Colors.PROPOSED,
     };
 
     const message = await interaction.reply({
@@ -63,25 +67,25 @@ export default class DeleteCommand extends Command {
               type: ComponentType.Button,
               label: 'Oui',
               customId: 'yes',
-              style: ButtonStyle.Success
+              style: ButtonStyle.Success,
             },
             {
               type: ComponentType.Button,
               label: 'Non',
               customId: 'no',
-              style: ButtonStyle.Danger
-            }
-          ]
-        }
+              style: ButtonStyle.Danger,
+            },
+          ],
+        },
       ],
       ephemeral: true,
-      fetchReply: true
+      fetchReply: true,
     });
 
     const confirmation = await waitForInteraction({
       componentType: ComponentType.Button,
       message: message,
-      user: interaction.user
+      user: interaction.user,
     });
 
     if (!confirmation) return;
@@ -90,7 +94,7 @@ export default class DeleteCommand extends Command {
       return confirmation.update({
         content: 'La suppression de la blague a bien été annulée.',
         components: [],
-        embeds: [embed]
+        embeds: [embed],
       });
     }
 
@@ -103,26 +107,26 @@ export default class DeleteCommand extends Command {
             La blague n'a pas pu être supprimée !
             ${error ? `${bold('Erreur :')}${codeBlock(error)}` : ''}
           `,
-          true
-        )
+          true,
+        ),
       );
 
     await prisma.proposal.delete({
-      where: { joke_id: joke.id }
+      where: { joke_id: joke.id },
     });
 
     const logsChannel = interaction.client.channels.cache.get(logsChannelId) as TextChannel;
 
     if (isEmbedable(logsChannel)) {
       await logsChannel.send({
-        content: "Blague retirée de l'API",
-        embeds: [embed]
+        content: 'Blague retirée de l\'API',
+        embeds: [embed],
       });
     }
 
     interaction.client.refreshStatus();
 
-    interaction.client.summary.askReload();
+    void interaction.client.summary.askReload();
 
     return confirmation.update(interactionValidate('La blague a bien été supprimée !', true));
   }

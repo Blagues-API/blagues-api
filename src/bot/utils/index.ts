@@ -1,4 +1,4 @@
 export * from './utils';
 export * from './embeds';
-export * from './waitFor';
+export * from './wait-for';
 export * from './proposal';

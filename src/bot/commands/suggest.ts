@@ -1,22 +1,22 @@
 import {
-  APIEmbed,
+  type APIEmbed,
   ApplicationCommandOptionType,
   ApplicationCommandType,
   ButtonStyle,
-  ChatInputCommandInteraction,
+  type ChatInputCommandInteraction,
   ComponentType,
   hyperlink,
-  TextChannel
+  type TextChannel,
 } from 'discord.js';
 import { findBestMatch } from 'string-similarity';
 import Jokes from '../../jokes';
-import { CategoriesRefs, Category, UnsignedJoke } from '../../typings';
+import { CategoriesRefs, type Category, type UnsignedJoke } from '../../typings';
 import {
   Colors,
   commandsChannelId,
   downReactionIdentifier,
   suggestionsChannelId,
-  upReactionIdentifier
+  upReactionIdentifier,
 } from '../constants';
 import Command from '../lib/command';
 import { buildJokeDisplay, interactionProblem, interactionValidate, isEmbedable, waitForInteraction } from '../utils';
@@ -38,24 +38,24 @@ export default class SuggestCommand extends Command {
           required: true,
           choices: Object.entries(CategoriesRefs).map(([key, name]) => ({
             name,
-            value: key
-          }))
+            value: key,
+          })),
         },
         {
           type: ApplicationCommandOptionType.String,
           name: 'joke',
           description: 'Contenue de la blague',
           required: true,
-          max_length: 130
+          max_length: 130,
         },
         {
           type: ApplicationCommandOptionType.String,
           name: 'response',
           description: 'Réponse de la blague',
           required: true,
-          max_length: 130
-        }
-      ]
+          max_length: 130,
+        },
+      ],
     });
   }
 
@@ -64,44 +64,44 @@ export default class SuggestCommand extends Command {
       select: {
         joke_type: true,
         joke_question: true,
-        joke_answer: true
+        joke_answer: true,
       },
       where: {
         type: ProposalType.SUGGESTION,
         merged: false,
-        refused: false
-      }
+        refused: false,
+      },
     });
 
     const currentJokes = [
       ...Jokes.list,
       ...proposals.map((entry) => ({
         type: entry.joke_type,
-        joke: entry.joke_question,
-        answer: entry.joke_answer
-      }))
+        joke: entry.joke_question!,
+        answer: entry.joke_answer!,
+      })),
     ];
 
     const { bestMatch, bestMatchIndex } = findBestMatch(
       `${interaction.options.getString('joke', true)} ${interaction.options.get('response')!.value}`,
-      currentJokes.map((entry) => `${entry.joke} ${entry.answer}`)
+      currentJokes.map((entry) => `${entry.joke} ${entry.answer}`),
     );
 
     const payload = {
       type: interaction.options.getString('type', true) as Category,
       joke: interaction.options.getString('joke', true),
-      answer: interaction.options.getString('response', true)
+      answer: interaction.options.getString('response', true),
     } as UnsignedJoke;
 
     const embed: APIEmbed = {
       author: {
         icon_url: interaction.user.displayAvatarURL({
-          size: 32
+          size: 32,
         }),
-        name: interaction.user.tag
+        name: interaction.user.tag,
       },
       description: buildJokeDisplay(CategoriesRefs[payload.type], payload.joke, payload.answer),
-      color: Colors.PROPOSED
+      color: Colors.PROPOSED,
     };
 
     if (bestMatch.rating > 0.6) {
@@ -110,10 +110,10 @@ export default class SuggestCommand extends Command {
           name: 'Blague similaire',
           value: buildJokeDisplay(
             CategoriesRefs[currentJokes[bestMatchIndex].type as Category],
-            currentJokes[bestMatchIndex].joke!,
-            currentJokes[bestMatchIndex].answer!
-          )
-        }
+            currentJokes[bestMatchIndex].joke,
+            currentJokes[bestMatchIndex].answer,
+          ),
+        },
       ];
     }
 
@@ -121,7 +121,7 @@ export default class SuggestCommand extends Command {
       return interaction.reply({
         content: 'Cette blague existe déjà.',
         embeds: [embed],
-        ephemeral: true
+        ephemeral: true,
       });
     }
 
@@ -136,41 +136,41 @@ export default class SuggestCommand extends Command {
               type: ComponentType.Button,
               label: 'Envoyer',
               customId: 'send',
-              style: ButtonStyle.Success
+              style: ButtonStyle.Success,
             },
             {
               type: ComponentType.Button,
               label: 'Annuler',
               customId: 'cancel',
-              style: ButtonStyle.Danger
-            }
-          ]
-        }
+              style: ButtonStyle.Danger,
+            },
+          ],
+        },
       ],
       ephemeral: true,
-      fetchReply: true
+      fetchReply: true,
     });
 
     const confirmation = await waitForInteraction({
       componentType: ComponentType.Button,
       message,
-      user: interaction.user
+      user: interaction.user,
     });
 
     if (!confirmation) return;
 
     if (confirmation.customId === 'cancel') {
       return confirmation.update({
-        content: "La blague n'a pas été envoyée.",
+        content: 'La blague n\'a pas été envoyée.',
         components: [],
-        embeds: [embed]
+        embeds: [embed],
       });
     }
 
     const suggestionsChannel = interaction.guild.channels.cache.get(suggestionsChannelId) as TextChannel;
     if (!isEmbedable(suggestionsChannel)) {
       return interaction.reply(
-        interactionProblem(`Je n'ai pas la permission d'envoyer la blague dans le salon ${suggestionsChannel}.`, false)
+        interactionProblem(`Je n'ai pas la permission d'envoyer la blague dans le salon ${suggestionsChannel.toString()}.`, false),
       );
     }
 
@@ -183,8 +183,8 @@ export default class SuggestCommand extends Command {
         type: ProposalType.SUGGESTION,
         joke_question: payload.joke,
         joke_answer: payload.answer,
-        joke_type: payload.type
-      }
+        joke_type: payload.type,
+      },
     });
 
     for (const reaction of [upReactionIdentifier, downReactionIdentifier]) {
@@ -193,6 +193,6 @@ export default class SuggestCommand extends Command {
 
     await confirmation.update(interactionValidate(`La ${hyperlink('blague', suggestion.url)} a été envoyée !`, false));
 
-    interaction.client.summary.askReload();
+    void interaction.client.summary.askReload();
   }
 }

@@ -1,10 +1,10 @@
-import { formatEmoji, Guild, GuildMember, Interaction, Snowflake } from 'discord.js';
+import { formatEmoji, type Guild, type GuildMember, type Interaction, type Snowflake } from 'discord.js';
 import prisma from '../../prisma';
 import sharp from 'sharp';
 import got from 'got';
 import snakeCase from 'lodash/snakeCase';
 import { approveEmoji, disapproveEmoji, emojisGuildId } from '../constants';
-import { ProposalExtended } from '../../typings';
+import { type ProposalExtended } from '../../typings';
 import { removeNull } from '../../bot/utils';
 
 const rect = Buffer.from('<svg><rect x="0" y="0" width="128" height="128" rx="64" ry="64"/></svg>');
@@ -14,11 +14,11 @@ export async function getGodfatherEmoji(emojisGuild: Guild, member: GuildMember)
 
   const godfather = await prisma.godfather.findUnique({
     select: { emoji_id: true, hash: true },
-    where: { user_id: member.id }
+    where: { user_id: member.id },
   });
-  const isEmojiValid =
-    godfather?.emoji_id && godfather.hash === avatarHash && emojisGuild.emojis.cache.has(godfather.emoji_id);
-  if (isEmojiValid) return formatEmoji(godfather.emoji_id!);
+  const isEmojiValid
+    = godfather?.emoji_id && godfather.hash === avatarHash && emojisGuild.emojis.cache.has(godfather.emoji_id);
+  if (isEmojiValid) return formatEmoji(godfather.emoji_id);
 
   if (godfather?.emoji_id && emojisGuild.emojis.cache.has(godfather.emoji_id)) {
     await emojisGuild.emojis.delete(godfather.emoji_id);
@@ -32,15 +32,15 @@ export async function getGodfatherEmoji(emojisGuild: Guild, member: GuildMember)
     create: {
       user_id: member.id,
       emoji_id: emoji.id,
-      hash: avatarHash
+      hash: avatarHash,
     },
     update: {
       emoji_id: emoji.id,
-      hash: avatarHash
+      hash: avatarHash,
     },
     where: {
-      user_id: member.id
-    }
+      user_id: member.id,
+    },
   });
 
   return formatEmoji(emoji.id);
@@ -63,8 +63,8 @@ export async function renderGodfatherLine(interaction: Interaction<'cached'>, pr
     godfathersEmojis.set(godfathersId, emoji);
   }
 
-  const approvalsEmojis = approvalsIds.length ? `${approveEmoji} ${mapEmojis(godfathersEmojis, approvalsIds)}` : '';
-  const disapprovalsEmojis = disapprovalsIds.length
+  const approvalsEmojis = approvalsIds.length > 0 ? `${approveEmoji} ${mapEmojis(godfathersEmojis, approvalsIds)}` : '';
+  const disapprovalsEmojis = disapprovalsIds.length > 0
     ? `${disapproveEmoji} ${mapEmojis(godfathersEmojis, disapprovalsIds)}`
     : '';
   return `${approvalsEmojis} ${disapprovalsEmojis}`.trim();

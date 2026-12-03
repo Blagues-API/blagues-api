@@ -1,4 +1,4 @@
-import { Approval, Disapproval, Proposal } from '@prisma/client';
+import { type Approval, type Disapproval, type Proposal } from '@prisma/client';
 
 /**
  * Standard joke interface
@@ -48,7 +48,7 @@ export const CategoriesRefs: Record<Category, string> = {
   dev: 'Développeur',
   limit: '18+',
   beauf: 'Beauf',
-  blondes: 'Blondes'
+  blondes: 'Blondes',
 };
 
 export const CategoriesRefsFull: Record<Category, string> = {
@@ -57,7 +57,7 @@ export const CategoriesRefsFull: Record<Category, string> = {
   dev: 'Blague de dev',
   limit: 'Blague 18+',
   beauf: 'Humour beauf',
-  blondes: 'Blagues de blondes'
+  blondes: 'Blagues de blondes',
 };
 
 export const JokeTypesDescriptions: Record<Category, string> = {
@@ -66,7 +66,7 @@ export const JokeTypesDescriptions: Record<Category, string> = {
   dev: 'Blagues orientées pour les développeurs & geeks.',
   limit: 'Blagues portées sur la sexualité.',
   beauf: 'Blagues vulgaires et généralement stéréotypées.',
-  blondes: 'Blagues ciblées sur les femmes blondes.'
+  blondes: 'Blagues ciblées sur les femmes blondes.',
 };
 
 export type ProposalExtended = Proposal & {

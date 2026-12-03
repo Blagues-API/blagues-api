@@ -1,4 +1,4 @@
-version: '3'
+version: "3"
 services:
   app:
     container_name: blagues_api
@@ -7,11 +7,11 @@ services:
       context: ./
       dockerfile: ./docker/Dockerfile
     volumes:
-      - ./blagues.json:/app/blagues.json
+      - ./data/blagues.json:/app/data/blagues.json
     env_file:
       - ./.env
     ports:
-      - '127.0.0.1:4003:4000'
+      - "127.0.0.1:4003:4000"
     depends_on:
       - postgres
     networks:
@@ -29,20 +29,20 @@ services:
     depends_on:
       - app
     ports:
-      - '127.0.0.1:3003:3000'
+      - "127.0.0.1:3003:3000"
     networks:
       - global
 
   postgres:
     container_name: blagues_api_postgres
     restart: unless-stopped
-    image: 'postgres:13'
+    image: "postgres:13"
     volumes:
       - ./databases/postgres:/var/lib/postgresql/data
     env_file:
       - ./.env
     ports:
-      - '127.0.0.1:5440:5432'
+      - "127.0.0.1:5440:5432"
     networks:
       - global
 

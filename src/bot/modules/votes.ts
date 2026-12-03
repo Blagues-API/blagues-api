@@ -1,20 +1,20 @@
 import { correctionsChannelId, downReactionIdentifier, suggestionsChannelId, upReactionIdentifier } from '../constants';
 import { isGodfather } from '../utils';
 import {
-  Client,
-  GuildTextBasedChannel,
-  Message,
-  MessageReaction,
-  PartialMessageReaction,
-  PartialUser,
-  User
+  type Client,
+  type GuildTextBasedChannel,
+  type Message,
+  type MessageReaction,
+  type PartialMessageReaction,
+  type PartialUser,
+  type User,
 } from 'discord.js';
 import prisma from '../../prisma';
 import { VoteType } from '@prisma/client';
 
 const Reactions = {
   [upReactionIdentifier]: VoteType.UP,
-  [downReactionIdentifier]: VoteType.DOWN
+  [downReactionIdentifier]: VoteType.DOWN,
 };
 
 export class Votes {
@@ -41,21 +41,21 @@ export class Votes {
 
     const proposal = await prisma.proposal.findUnique({
       where: {
-        message_id: message.id
+        message_id: message.id,
       },
       include: {
         approvals: {
           select: {
-            user_id: true
-          }
+            user_id: true,
+          },
         },
         disapprovals: {
           select: {
-            user_id: true
-          }
+            user_id: true,
+          },
         },
-        votes: true
-      }
+        votes: true,
+      },
     });
     if (!proposal) return;
 
@@ -63,8 +63,8 @@ export class Votes {
     if (!embed) {
       await prisma.proposal.delete({
         where: {
-          id: proposal.id
-        }
+          id: proposal.id,
+        },
       });
       return;
     }
@@ -76,9 +76,9 @@ export class Votes {
     if (!type) return;
 
     if (
-      isGodfather(member) &&
-      (proposal.approvals.some((approval) => approval.user_id === member.id) ||
-        proposal.disapprovals.some((disapproval) => disapproval.user_id === member.id))
+      isGodfather(member)
+      && (proposal.approvals.some((approval) => approval.user_id === member.id)
+        || proposal.disapprovals.some((disapproval) => disapproval.user_id === member.id))
     ) {
       await reaction.users.remove(user);
       return;
@@ -87,7 +87,7 @@ export class Votes {
     const vote = proposal.votes.find((vote) => vote.user_id == user.id);
     if (vote) {
       const oppositReaction = message.reactions.resolve(
-        type === VoteType.UP ? downReactionIdentifier : upReactionIdentifier
+        type === VoteType.UP ? downReactionIdentifier : upReactionIdentifier,
       );
       if (oppositReaction) {
         const users = await oppositReaction.users.fetch();
@@ -97,14 +97,14 @@ export class Votes {
       if (vote.type !== type) {
         await prisma.vote.update({
           data: {
-            type: type
+            type: type,
           },
           where: {
             proposal_id_user_id: {
               proposal_id: proposal.id,
-              user_id: user.id
-            }
-          }
+              user_id: user.id,
+            },
+          },
         });
       }
     } else {
@@ -112,8 +112,8 @@ export class Votes {
         data: {
           proposal_id: proposal.id,
           user_id: user.id,
-          type: type
-        }
+          type: type,
+        },
       });
     }
   }
@@ -142,7 +142,7 @@ export class Votes {
       // Only abord errors
       return null;
     }
-    if (messageReaction.message.author?.id !== messageReaction.client.user!.id) return null;
+    if (!messageReaction.client.user || messageReaction.message.author?.id !== messageReaction.client.user.id) return null;
     return messageReaction;
   }
 

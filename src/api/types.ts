@@ -1,5 +1,5 @@
-import { FastifyRequest } from 'fastify';
-import { ReplyGenericInterface } from 'fastify/types/reply';
+import { type FastifyRequest } from 'fastify';
+import { type ReplyGenericInterface } from 'fastify/types/reply';
 
 export interface AuthPayload {
   user_id: string;

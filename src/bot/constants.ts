@@ -1,4 +1,4 @@
-import { Snowflake } from 'discord-api-types/v9';
+import { type Snowflake } from 'discord-api-types/v9';
 
 export const jokerRoleId: Snowflake = process.env.JOKER_ROLE ?? '699244416849674310';
 export const correctorRoleId: Snowflake = process.env.CORRECTOR_ROLE ?? '829996106808426516';
@@ -23,17 +23,17 @@ export const guildId: Snowflake = process.env.SERVER_ID ?? '698822532467523605';
 export const emojisGuildId: Snowflake = process.env.EMOJIS_SERVER_ID ?? '698822532467523605';
 
 export enum Colors {
-  PRIMARY = 0x245f8d,
-  SECONDARY = 0x0067ad,
-  SUCCESS = 0x7fef34,
-  DANGER = 0xff0000,
-  INFO = 0xffd983,
+  PRIMARY = 0x245F8D,
+  SECONDARY = 0x0067AD,
+  SUCCESS = 0x7FEF34,
+  DANGER = 0xFF0000,
+  INFO = 0xFFD983,
 
-  PROPOSED = 0x245f8d,
-  ACCEPTED = 0x248d5f,
-  REFUSED = 0x8d2424,
-  REPLACED = 0xffe83b
+  PROPOSED = Colors.PRIMARY,
+  ACCEPTED = 0x248D5F,
+  REFUSED = 0x8D2424,
+  REPLACED = 0xFFE83B,
 }
 
-export const dataSplitRegex =
-  /(?<base>(?:\n?> .+)+)(?:\n\n?(?<correction>(?:⚠️|:warning:) .+))?(?:\n\n?(?<godfathers>.+))?/;
+export const dataSplitRegex
+  = /(?<base>(?:\n?> .+)+)(?:\n\n?(?<correction>(?:⚠️|:warning:) .+))?(?:\n\n?(?<godfathers>.+))?/;

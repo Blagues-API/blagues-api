@@ -1,13 +1,13 @@
 import {
   ApplicationCommandOptionType,
   ApplicationCommandType,
-  ChatInputCommandInteraction,
+  type ChatInputCommandInteraction,
   inlineCode,
   italic,
   spoiler,
   ComponentType,
   ButtonStyle,
-  ButtonInteraction
+  type ButtonInteraction,
 } from 'discord.js';
 import { Categories, CategoriesRefsFull } from '../../typings';
 import { Colors, commandsChannelId } from '../constants';
@@ -18,7 +18,7 @@ import Jokes from '../../jokes';
 
 const JokeCategories = {
   random: 'Aléatoire',
-  ...CategoriesRefsFull
+  ...CategoriesRefsFull,
 };
 
 type JokeCategory = keyof typeof JokeCategories;
@@ -28,7 +28,7 @@ export default class JokeCommand extends Command {
     super({
       name: 'joke',
       nameLocalizations: {
-        fr: 'blague'
+        fr: 'blague',
       },
       description: 'Afficher une blague aléatoire',
       type: ApplicationCommandType.ChatInput,
@@ -40,18 +40,18 @@ export default class JokeCommand extends Command {
           description: 'Type de blague',
           choices: Object.entries(JokeCategories).map(([key, name]) => ({
             name,
-            value: key
-          }))
+            value: key,
+          })),
         },
         {
           type: ApplicationCommandOptionType.String,
           name: 'search',
           description: 'Mots-clés ex: développeur || développeur,métro ',
           nameLocalizations: {
-            fr: 'recherche'
-          }
-        }
-      ]
+            fr: 'recherche',
+          },
+        },
+      ],
     });
   }
 
@@ -71,9 +71,9 @@ export default class JokeCommand extends Command {
           timestamp: new Date().toISOString(),
           footer: {
             text: `${CategoriesRefsFull[joke.type]} • ID ${joke.id}`,
-            icon_url: interaction.guild.iconURL({ size: 32 }) ?? undefined
-          }
-        }
+            icon_url: interaction.guild.iconURL({ size: 32 }) ?? undefined,
+          },
+        },
       ],
       components: [
         {
@@ -83,11 +83,11 @@ export default class JokeCommand extends Command {
               type: ComponentType.Button,
               style: ButtonStyle.Primary,
               label: 'Une autre !',
-              customId: `cmd:joke:${interaction.user.id}:${type}:${search ?? ''}`
-            }
-          ]
-        }
-      ]
+              customId: `cmd:joke:${interaction.user.id}:${type}:${search ?? ''}`,
+            },
+          ],
+        },
+      ],
     });
   }
 
@@ -102,8 +102,8 @@ export default class JokeCommand extends Command {
       timestamp: new Date().toISOString(),
       footer: {
         text: `${CategoriesRefsFull[joke.type]} • ID ${joke.id}`,
-        icon_url: interaction.guild.iconURL({ size: 32 }) ?? undefined
-      }
+        icon_url: interaction.guild.iconURL({ size: 32 }) ?? undefined,
+      },
     };
 
     if (userId !== interaction.user.id) {
@@ -120,7 +120,7 @@ export default class JokeCommand extends Command {
   async findJoke(
     interaction: ChatInputCommandInteraction<'cached'> | ButtonInteraction<'cached'>,
     type: JokeCategory,
-    search: string | null
+    search: string | null,
   ) {
     if (!search) {
       const { response: joke } = type === 'random' ? randomJoke() : randomJokeByType(type);
@@ -136,8 +136,8 @@ export default class JokeCommand extends Command {
       if (type === 'random') {
         await interaction.reply(
           interactionInfo(
-            `Aucune blague correspondant à la recherche ${inlineCode(keyswords.join(', '))} n'existe dans l'API.`
-          )
+            `Aucune blague correspondant à la recherche ${inlineCode(keyswords.join(', '))} n'existe dans l'API.`,
+          ),
         );
 
         return null;
@@ -149,21 +149,21 @@ export default class JokeCommand extends Command {
       await interaction.reply(
         interactionInfo(
           `Aucune blague de type ${inlineCode(CategoriesRefsFull[type])} correspondant à la recherche ${inlineCode(
-            keyswords.join(', ')
+            keyswords.join(', '),
           )} n'a été trouvée.\n\n${
-            ':information_source: ' +
-            italic(
+            ':information_source: '
+            + italic(
               `Une ou plusieurs blagues correspondant à cette recherche existent en type${
                 availableCategories.length > 1 ? 's ' : ' '
               }${
                 availableCategories
-                  .slice(0, availableCategories.length - 1)
+                  .slice(0, -1)
                   .map((type: string) => inlineCode(JokeCategories[type as JokeCategory]))
                   .join(', ') + (availableCategories.length > 1 ? ' et ' : ' ')
-              }${inlineCode(JokeCategories[availableCategories.pop()!])}.`
+              }${inlineCode(JokeCategories[availableCategories.pop()!])}.`,
             )
-          }`
-        )
+          }`,
+        ),
       );
 
       return null;

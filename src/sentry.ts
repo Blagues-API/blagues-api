@@ -1,4 +1,4 @@
-import path from 'path';
+import path from 'node:path';
 
 import * as Sentry from '@sentry/node';
 import '@sentry/tracing';
@@ -15,8 +15,8 @@ if (process.env.SENTRY_DSN) {
       new Sentry.Integrations.LinkedErrors(),
       new Sentry.Integrations.Console(),
       new Sentry.Integrations.Http({ breadcrumbs: true, tracing: true }),
-      new RewriteFrames({ root: path.join(__dirname, '..') })
-    ]
+      new RewriteFrames({ root: path.join(__dirname, '..') }),
+    ],
   });
 }
 
@@ -27,5 +27,9 @@ process.on('uncaughtException', (error) => {
 
 process.on('unhandledRejection', (error) => {
   if (process.env.SENTRY_DSN) Sentry.captureException(error);
-  console.error(!(error instanceof Error) ? console.trace(error) : error);
+  if (error instanceof Error) {
+    console.error(error);
+  } else {
+    console.trace(error);
+  }
 });
