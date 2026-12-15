@@ -1,4 +1,4 @@
-FROM node:22.21 as base
+FROM node:22.24.0 as base
 WORKDIR /app
 
 ENV PNPM_HOME="/pnpm"
