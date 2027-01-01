@@ -7,7 +7,7 @@ services:
       dockerfile: ./docker/Dockerfile.dev
     volumes:
       - ./src:/app/src
-      - ./data/blagues.json:/app/data/blagues.json
+      - ./data:/app/data
       - ./prisma:/app/prisma
     env_file:
       - ./.env

@@ -7436,7 +7436,7 @@
   {
     "id": 1246,
     "type": "limit",
-    "joke": "Quelle est la différence entre une pizza et une prositituée ?",
+    "joke": "Quelle est la différence entre une pizza et une prostituée ?",
     "answer": "Avec la pizza, on peut choisir avec ou sans champignons…"
   },
   {
@@ -16762,5 +16762,35 @@
     "type": "limit",
     "joke": "Le sexe, c'est un peu comme les équations.",
     "answer": "A partir de 3 inconnues ça devient intéressant."
+  },
+  {
+    "id": 2838,
+    "type": "dark",
+    "joke": "Pourquoi les juifs sont célibataires ?",
+    "answer": "Parce qu'ils ne veulent pas brûler d'amour pour quelqu'un."
+  },
+  {
+    "id": 2839,
+    "type": "limit",
+    "joke": "Quel est le point commun entre un film pour adulte et un juif ?",
+    "answer": "Les deux crient sous la douche."
+  },
+  {
+    "id": 2840,
+    "type": "limit",
+    "joke": "Qu'est-ce qu'une orbite ?",
+    "answer": "Midas quand il se branle."
+  },
+  {
+    "id": 2841,
+    "type": "dark",
+    "joke": "Quelle est la différence entre des pompiers et des juifs ?",
+    "answer": "Les pompiers éteignent les feux, les juifs les alimentent."
+  },
+  {
+    "id": 2842,
+    "type": "global",
+    "joke": "La SNCF vous souhaite une bonne année 2019.",
+    "answer": "Elle vous prie de l'excuser pour son retard."
   }
 ]

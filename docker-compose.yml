@@ -7,7 +7,8 @@ services:
       context: ./
       dockerfile: ./docker/Dockerfile
     volumes:
-      - ./data/blagues.json:/app/data/blagues.json
+      # Monter le dossier et non le fichier : git remplace le fichier, le conteneur garderait alors l'ancien.
+      - ./data:/app/data
     env_file:
       - ./.env
     ports:

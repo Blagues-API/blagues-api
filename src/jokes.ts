@@ -37,6 +37,8 @@ class JokesLoader {
         = proposal.type === 'CORRECTION'
           ? jokes.findIndex((joke) => joke.id === proposal.suggestion.joke_id!)
           : jokes.length;
+      if (index === -1) return { success: false, error: `La blague n'a pas été trouvée.` };
+
       const joke_id = proposal.type === 'CORRECTION' ? proposal.suggestion.joke_id! : (jokes.at(-1)?.id ?? 0) + 1;
       const joke = {
         id: joke_id,
