@@ -368,8 +368,11 @@ export default class ApproveCommand extends Command {
     }
 
     if (isPublishedJoke) {
-      const { success } = await Jokes.mergeJoke(proposal);
-      if (!success) return;
+      const { success, error } = await Jokes.mergeJoke(proposal);
+      if (!success) {
+        await interaction.editReply(interactionProblem(`La blague n'a pas pu être corrigée : ${error}`));
+        return;
+      }
 
       interaction.client.refreshStatus();
     }
