@@ -41,6 +41,8 @@ import {
   waitForInteraction,
 } from '../utils';
 
+const messageLinkRegex = /^https?:\/\/(?:(?:canary|ptb)\.)?discord(?:app)?\.com\/channels\/\d+\/\d+\/(\d+)\/?$/;
+
 enum IdType {
   MESSAGE_ID,
   JOKE_ID,
@@ -70,7 +72,7 @@ export default class CorrectionCommand extends Command {
           nameLocalizations: {
             fr: 'recherche',
           },
-          description: 'ID ou question de la blague ou ID du message',
+          description: 'ID ou question de la blague, ID ou lien du message',
           required: true,
         },
       ],
@@ -103,7 +105,7 @@ export default class CorrectionCommand extends Command {
         {
           title: 'Quelle blague voulez-vous corriger ?',
           description:
-            'Il faut tout d\'abord identifier la blague. Pour cela, il faut l\'identifiant de la blague, l\'identifiant du message la proposant ou la question de celle-ci.',
+            'Il faut tout d\'abord identifier la blague. Pour cela, il faut l\'identifiant de la blague, l\'identifiant ou le lien du message la proposant ou la question de celle-ci.',
           color: Colors.PRIMARY,
         },
       ],
@@ -116,7 +118,8 @@ export default class CorrectionCommand extends Command {
         idle: 60_000,
       });
       collector.on('collect', async (msg: Message) => {
-        if (msg.deletable) await msg.delete();
+        // Le salon des corrections supprime déjà les messages des membres : celui-ci peut ne plus exister.
+        if (msg.deletable) await msg.delete().catch(() => null);
         const joke = await this.findJoke(interaction, msg.content);
 
         if (joke) {
@@ -241,8 +244,9 @@ export default class CorrectionCommand extends Command {
 
   async findJoke(
     interaction: ChatInputCommandInteraction<'cached'>,
-    query: string,
+    search: string,
   ): Promise<JokeCorrectionPayload | null> {
+    const query = search.trim().match(messageLinkRegex)?.[1] ?? search;
     const idType = this.getIdType(query);
     if (idType === IdType.MESSAGE_ID) {
       const proposal = await prisma.proposal.findUnique({
@@ -391,7 +395,8 @@ export default class CorrectionCommand extends Command {
         idle: 60_000,
       });
       collector.on('collect', async (msg: Message) => {
-        if (msg.deletable) await msg.delete();
+        // Le salon des corrections supprime déjà les messages des membres : celui-ci peut ne plus exister.
+        if (msg.deletable) await msg.delete().catch(() => null);
 
         if (msg.content.length > 130) {
           buttonInteraction
